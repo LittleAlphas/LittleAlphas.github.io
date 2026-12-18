@@ -105,7 +105,7 @@ button{font:inherit;cursor:pointer}
   <div class="wrap bar">
     <label>Year <select id="f-year"><option value="">All</option><option>Prep</option><option>1–2</option><option>3–4</option><option>5–6</option><option>7–8</option></select></label>
     <label>Focus <select id="f-focus"><option value="">All</option><option>Coding</option><option>Engineering</option><option>Sensors</option><option>Data</option><option>Competition</option></select></label>
-    <label>Status <select id="f-status"><option value="">All</option><option value="ready">Ready to run</option><option value="soon">Indexed</option></select></label>
+    <label>Status <select id="f-status"><option value="">All</option><option value="ready">Ready to run</option><option value="guide">Written guide</option><option value="soon">Indexed</option></select></label>
     <input id="f-q" type="search" placeholder="Search projects, concepts, AC codes…" aria-label="Search projects">
     <div class="kitnote" id="kitnote"></div>
   </div>
@@ -241,6 +241,7 @@ th{font-size:10.5px;letter-spacing:1.5px;color:var(--mute);border-top:none}
 <script src="units.js"></script>
 <script src="vexiq-help.js"></script>
 <script src="spike-help.js"></script>
+<script src="vex-content.js"></script>
 <script>
 // ---------- Australian Curriculum v9.0 — Digital Technologies ----------
 const AC = {
@@ -402,49 +403,14 @@ add("prime","Extra Resources","5–6","Engineering",[
 add("vexiq","Little Alphas originals","7–8","Sensors",[
  ["Colour Sorter","A mini recycling plant: the Optical Sensor reads each piece, a motor flips it into the right bin. Sense → Decide → Act, Blocks → Python.",{status:"ready",time:"2 × 60 min",la:"colour-sorter"}]
 ]);
-add("vexiq","Cube Collector","5–6","Competition",[
- ["Lesson 1 · Introduction","Meet the Cube Collector competition, build the Clawbot, get ready to code."],
- ["Lesson 2 · Driver Control","Drive the Clawbot with the controller — the driver control program."],
- ["Lesson 3 · Coding for Autonomous Movements","Plan a path and code it — spin-for blocks and preparing for autonomous."],
- ["Lesson 4 · Multiple Programs","Custom driver control in Blocks and Python; use several project slots."],
- ["Lesson 5 · Cube Collector Competition","Compete, score, reflect — the engineering design process in a match."]
-]);
-add("vexiq","Castle Crasher","7–8","Sensors",[
- ["Lesson 2 · Castle Crasher, No Sensors","Code the drivetrain: calculate turns, adjust velocity, plan a path."],
- ["Lesson 3 · + Distance Sensor","Use the Distance Sensor and the wait-until block to find castles."],
- ["Lesson 4 · Creating Algorithms","Combine the Optical Sensor with algorithms to clear the field."],
- ["Lesson 5 · Castle Crasher Competition","Fully autonomous competition — fastest team to clear the castles."]
-]);
-add("vexiq","Treasure Hunt","5–6","Sensors",[
- ["Lesson 2 · Claw, No Sensor","Code the drivetrain and claw; path planning with spin-for blocks."],
- ["Lesson 3 · Claw with Sensor","The Optical Sensor in Blocks and Python; if-then and repeat."],
- ["Lesson 4 · Treasure Hunt Competition","Prepare, compete, reflect."]
-]);
-add("vexiq","Tug of War","5–6","Engineering",[
- ["Lesson 2 · Pulling Objects","Force and the BaseBot — what makes a robot pull?"],
- ["Lesson 3 · Using a Gear Train","Gears, force and mechanical advantage."],
- ["Lesson 4 · Adding Mass","Centre of mass and traction."],
- ["Lesson 5 · Tug of War Competition","Compete and debrief."]
-]);
-add("vexiq","Team Freeze Tag","5–6","Engineering",[
- ["Lesson 2 · Driving with the Controller","Driver control and controller configuration."],
- ["Lesson 3 · Changing the Wheels","VEX IQ wheel types and their effect on driving."],
- ["Lesson 4 · Bumper Switch + Touch LED","Add a bumper switch and Touch LED; assign the drivetrain to joysticks."],
- ["Lesson 5 · Team Freeze Tag Competition","Compete and debrief."]
-]);
-add("vexiq","Up and Over","7–8","Engineering",[
- ["Lesson 2 · Claw Design","Design a claw; scout the competition."],
- ["Lesson 3 · Arm Design","Design and test an arm."],
- ["Lesson 4 · Motor Groups","Motor groups; choosing a driver."],
- ["Lesson 5 · Up and Over Competition","Compete and debrief."]
-]);
-add("vexiq","Robot Soccer","7–8","Competition",[
- ["Lesson 2 · Manipulators","Intake design, motor groups, joystick assignment."],
- ["Lesson 3 · Robot Soccer Competition","Compete and debrief."]
-]);
-add("vexiq","Competition 101 · VIQRC Level Up","7–8","Competition",[
- ["Sessions 1–7 · Your first competition season","Build the Hero Bot 'Huey', drive, strategise, improve, prepare your pit, reflect — a full VIQRC on-ramp.",{time:"7 sessions"}]
-]);
+// VEX IQ STEM Lab units — generated from vex-content.js (written lesson guides; lists verified against education.vex.com, Dec 2026)
+Object.entries(VEXC.units).forEach(([unit,u])=>{
+  const us = unit.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  u.lessons.forEach(L=>{
+    const nm = /^Session/.test(L.name)?L.name:("Lesson "+L.n+" · "+L.name);
+    P.push({kit:"vexiq",unit,band:u.band,focus:u.focus,name:nm,blurb:L.blurb,status:"guide",time:L.time,hw:L.hw,level:L.n===1?"Beginner":(/Competition|Conclusion/.test(L.name)?"Intermediate":"Beginner"),la:"vex-"+us+"-"+L.n,c:L,u:u,url:u.url});
+  });
+});
 
 P.forEach((p,i)=>{ p.id = p.la || (p.kit+"-"+p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")); });
 
@@ -480,10 +446,12 @@ function evidence(p){
                : ["Screenshot or export of the program","Photo/video of the working model (15 s)","Exit ticket (2 questions, below)","Peer-check: one 'glow' and one 'grow'"];
 }
 function exitTicket(p){
+  if(p.c) return p.c.exit;
   return [ "Which part of your robot is the SENSE part, and what does it detect?",
            p.band==="7–8"?"Trace the program: what happens if the sensor never sees "+(p.focus==="Sensors"?"the colour":"the object")+"?":"What would you change to make it better? Why?" ];
 }
 function runsheet(p){
+  if(p.c) return p.c.run;
   const t = p.time.startsWith("2")?"two 45–60 min lessons":"one 45–60 min lesson";
   return [
     ["0–5","Hook. Play the explainer video (2 min). Ask: where have you seen a machine do this?","\"No one is touching it. How does it know?\""],
@@ -501,6 +469,7 @@ function prep(p){
 }
 function pdfFor(p){ return {essential:"Little-Alphas-Curriculum-Rubrics-SPIKE-Essential.pdf",prime:"Little-Alphas-Curriculum-Rubrics-SPIKE-Prime.pdf",vexiq:"Little-Alphas-Curriculum-Rubrics-VEX-IQ.pdf"}[p.kit]; }
 function officialLink(p){
+  if(p.url) return p.url;
   if(p.slug) return "https://education.lego.com/en-au/lessons/"+p.slug+"/";
   if(p.kit==="vexiq") return p.unit.startsWith("Little")?null:"https://education.vex.com/stemlabs/iq";
   const unit = p.unit.toLowerCase().replace("happy traveller","happy-traveler").replace(/[^a-z0-9]+/g,"-");
@@ -530,7 +499,7 @@ function renderList(){
   list.forEach(p=>{
     if(p.unit!==unit){ unit=p.unit; const u=document.createElement("div"); u.className="unit"; u.innerHTML = '<h2>'+esc(unit)+'</h2><span>Years '+esc(p.band)+' · '+esc(p.focus)+'</span>'; g.appendChild(u); }
     const b = document.createElement("button"); b.className="card"; b.setAttribute("aria-label","Open "+p.name);
-    b.innerHTML = photoHTML(p,"card")+'<div class="t">'+esc(p.name)+'</div><div class="d">'+esc(p.blurb)+'</div><div class="chips">'+codesFor(p).slice(0,2).map(c=>'<span class="chip n">'+c+'</span>').join("")+'<span class="chip y">'+esc(p.time)+'</span>'+(p.level?'<span class="chip'+(p.level==="Advanced"?" o":"")+'">'+esc(p.level)+'</span>':'')+(p.unplugged?'<span class="chip">Unplugged</span>':'')+'</div>'+hwHTML(p,false)+'<div class="ready'+(p.status==="ready"?"":" soon")+'">'+(p.status==="ready"?"● Ready to run — full pack":"○ Indexed — pack in production")+(quizPassed(p)?' <span class="star" title="You passed the check">★ checked</span>':'')+'</div>';
+    b.innerHTML = photoHTML(p,"card")+'<div class="t">'+esc(p.name)+'</div><div class="d">'+esc(p.blurb)+'</div><div class="chips">'+codesFor(p).slice(0,2).map(c=>'<span class="chip n">'+c+'</span>').join("")+'<span class="chip y">'+esc(p.time)+'</span>'+(p.level?'<span class="chip'+(p.level==="Advanced"?" o":"")+'">'+esc(p.level)+'</span>':'')+(p.unplugged?'<span class="chip">Unplugged</span>':'')+'</div>'+hwHTML(p,false)+'<div class="ready'+(p.status==="ready"?"":" soon")+'">'+(p.status==="ready"?"● Ready to run — full pack":p.status==="guide"?"◐ Written guide ready — video in production":"○ Indexed — pack in production")+(quizPassed(p)?' <span class="star" title="You passed the check">★ checked</span>':'')+'</div>';
     b.addEventListener("click",()=>{ location.hash = p.id; });
     g.appendChild(b);
   });
@@ -547,8 +516,8 @@ function renderDetail(p){
       <div class="facts">
         <div><b>KIT</b>${esc(k.name)}</div><div><b>TIME</b>${esc(p.time)}</div>
         <div><b>APP</b>${esc(k.app)}</div><div><b>CODE</b>${esc(k.lang)}</div>
-        <div><b>STATUS</b>${p.status==="ready"?"Ready to run":"Indexed — explainer in production"}</div><div><b>LEVEL</b>${esc(p.level||"—")}${p.unplugged?" · Unplugged":""}</div>
-        <div style="grid-column:1/-1"><b>HARDWARE REQUIRED</b>${hwHTML(p,true)}<div style="font-size:10.5px;color:var(--mute);margin-top:4px">${p.status==="ready"?"":"Inferred from the lesson brief — confirm against the model in the app."}</div></div>
+        <div><b>STATUS</b>${p.status==="ready"?"Ready to run":p.status==="guide"?"Written guide ready · video in production":"Indexed — explainer in production"}</div><div><b>LEVEL</b>${esc(p.level||"—")}${p.unplugged?" · Unplugged":""}</div>
+        <div style="grid-column:1/-1"><b>HARDWARE REQUIRED</b>${hwHTML(p,true)}<div style="font-size:10.5px;color:var(--mute);margin-top:4px">${p.status==="soon"?"Inferred from the lesson brief — confirm against the model in the app.":""}</div></div>
       </div>
     </div>
     <nav class="sub" aria-label="Sections"><button id="playmode" class="play" aria-pressed="false">▶ Step through</button>
@@ -584,10 +553,10 @@ function renderDetail(p){
     <section class="sec" id="s1"><h2>Build &amp; code <small>STEP SCREENS · STAGED PROGRAM</small></h2>
       <div class="two">
         <div class="panel">
-          <p class="p"><strong>Build.</strong> ${p.status==="ready"?"Little Alphas step screens (one step per screen, parts call-outs, progress bar) — open from Resources.":"Use the official building instructions in the "+esc(k.app)+" for now. Little Alphas step screens with tips are in production."}</p>
+          ${p.c?`<p class="p"><strong>In one sentence:</strong> ${esc(p.c.do)}</p><p class="p"><strong>Robot:</strong> ${esc(p.u.build)} — official building instructions are on the <a href="${p.u.url}" target="_blank" rel="noopener">unit page</a> (Lesson 1) and in the <a href="${p.u.url}/teachers-portal" target="_blank" rel="noopener">Teacher Portal</a>.</p>`:""}${p.c?"":`<p class="p"><strong>Build.</strong> ${p.status==="ready"?"Little Alphas step screens (one step per screen, parts call-outs, progress bar) — open from Resources.":"Use the official building instructions in the "+esc(k.app)+" for now. Little Alphas step screens with tips are in production."}</p>`}
           <p class="p"><strong>Code, in three stages.</strong> A — make it move (no thinking). B — add the decision (the sensor and an if/else). C — make it talk (light, sound, screen). Students who finish B have met the brief.</p>
           <p class="p">${p.kit==="vexiq"?"<strong>Blocks → Python.</strong> Build in Blocks; keep VEXcode's Code Viewer open so students see the Python appear beside their blocks, then convert when they're ready.":"<strong>Scratch-style Word Blocks throughout.</strong> Icon Blocks for Prep–Year 2, Word Blocks from Year 3 — no text coding is needed for any SPIKE project in this hub."}</p>
-          <div class="callout">Two things that go wrong in this build: cable not clicked into the port, and the sensor mounted too far from what it reads. Both are on the troubleshooting card.</div>
+          ${p.c?`<div class="callout"><strong>Troubleshooting card.</strong><ul style="margin:6px 0 0 18px;padding:0">${p.c.trouble.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:`<div class="callout">Two things that go wrong in this build: cable not clicked into the port, and the sensor mounted too far from what it reads. Both are on the troubleshooting card.</div>`}
         </div>
         ${p.kit==="vexiq"?codeViewerHTML(p):`<div class="panel"><div class="code">${esc(codeSample(p))}</div></div>`}
       </div>
@@ -613,6 +582,7 @@ function renderDetail(p){
       </div>
     </section>
 
+    ${p.c?`<section class="sec"><h2>This unit <small>WHAT IT IS · WHAT YOU NEED</small></h2><div class="two"><div class="panel"><p class="p" style="margin:0"><strong>${esc(p.unit)}:</strong> ${esc(p.u.summary)}</p></div><div class="panel"><p class="p" style="margin:0"><strong>You need:</strong> ${esc(p.u.need)}</p></div></div></section>`:""}
     <section class="sec" id="s4"><h2>Run it <small>MINUTE BY MINUTE · NO PD NEEDED</small></h2>
       <div class="two">
         <div class="panel"><div class="tl">${runsheet(p).map(r=>`<b>${esc(r[0])}</b><div>${esc(r[1])}${r[2]?' <span class="say">'+esc(r[2])+'</span>':''}</div>`).join("")}</div></div>
@@ -626,7 +596,7 @@ function renderDetail(p){
     <section class="sec" id="s5"><h2>Resources</h2>
       <div class="panel links">
         ${p.la==="colour-sorter"?'<a href="https://claude.ai/artifact/SzCAX8CpwABaJMwv1TcpEw" target="_blank" rel="noopener">Little Alphas 11-page pack: Colour Sorter (explainer, build template, Blocks, Python, rubric, run sheet, troubleshooting) →</a>':""}
-        ${off?`<a href="${off}" target="_blank" rel="noopener">Official lesson page (${esc(k.name)}) →</a>`:""}
+        ${off?`<a href="${off}" target="_blank" rel="noopener">Official ${p.c?"unit":"lesson"} page (${esc(k.name)}) →</a>`:""}
         <a href="${k.url}" target="_blank" rel="noopener">All ${esc(k.name)} lessons →</a>
         <a href="${ACURL}" target="_blank" rel="noopener">Australian Curriculum v9.0 — Digital Technologies →</a>
         ${p.kit==="vexiq"?'<a href="https://pd.vex.com/" target="_blank" rel="noopener">VEX PD+ (free tier) — optional background for the teacher →</a>':'<a href="https://education.lego.com/en-au/" target="_blank" rel="noopener">LEGO Education Australia →</a>'}
@@ -648,6 +618,7 @@ function renderDetail(p){
 }
 
 function beforeKnow(p){
+  if(p.c) return p.c.know;
   const out = [];
   if(p.unplugged) out.push("No kit needed — this is an unplugged lesson. Bricks or paper are enough.");
   else out.push(p.kit==="vexiq"?"Students need the Brain paired/plugged and the right ports: check the Plug Map on the Parts page.":"Students need the hub paired to the app before you start — do it once per device, it remembers.");
@@ -660,6 +631,7 @@ function beforeKnow(p){
   return out;
 }
 function beforeMistakes(p){
+  if(p.c) return p.c.mistakes;
   const m = [];
   if(p.kit==="vexiq") m.push("Cable not clicked in, or the device added on the wrong port in VEXcode.");
   else m.push("Motor plugged into a different port letter than the program expects.");
@@ -669,12 +641,12 @@ function beforeMistakes(p){
   return m;
 }
 // content helpers (templated by focus; "ready" projects carry written copy)
-function sense(p){ return p.focus==="Sensors"?"A sensor turns the world into a value the program can test.":p.focus==="Data"?"Sensors collect numbers over time.":p.focus==="Engineering"?"Students observe how the build behaves under test.":"Buttons, timers or a sensor start the action."; }
-function decide(p){ return p.focus==="Sensors"||p.focus==="Competition"?"An if / else chooses the path.":p.focus==="Data"?"The program compares values to a target.":"A sequence (and a repeat) sets the plan."; }
-function act(p){ return p.kit==="vexiq"?"Motors move, the Touch LED and Brain screen respond.":"Motors move; the hub lights, sounds or displays."; }
-function realWorld(p){ return p.la==="colour-sorter"?"Optical sorters at recycling facilities shine light on each item and flick it onto the right belt — thousands of decisions a minute.":p.focus==="Competition"?"Robotics competitions mirror how engineering teams work: plan, build, test, iterate, present.":p.focus==="Data"?"Fitness trackers, weather stations and smart farms all collect sensor data and act on it.":p.focus==="Engineering"?"Engineers never get it right first time: prototype, test, improve is the whole job.":"Automatic doors, traffic lights and vending machines all run a programmed sequence with a decision in it."; }
-function stem(p){ return p.focus==="Engineering"?"Forces, structures and simple machines (levers, gears, wheels); fair testing; measuring change.":p.focus==="Data"?"Variables as containers for numbers; comparing values; representing data on a display or graph.":p.focus==="Sensors"?"How a sensor turns light, distance or touch into a number; ranges and thresholds; angles for motors.":"Sequencing, repetition and branching; cause and effect; degrees and timing for motors."; }
-function vocab(p){ return (p.band==="Prep"||p.band==="1–2")?"input, output, sequence, repeat, sensor, motor":p.band==="7–8"?"input, output, condition, loop, variable, function, debug, trace":"input, output, algorithm, condition, loop, variable, debug"; }
+function sense(p){ if(p.c) return esc(p.c.sense); return p.focus==="Sensors"?"A sensor turns the world into a value the program can test.":p.focus==="Data"?"Sensors collect numbers over time.":p.focus==="Engineering"?"Students observe how the build behaves under test.":"Buttons, timers or a sensor start the action."; }
+function decide(p){ if(p.c) return esc(p.c.decide); return p.focus==="Sensors"||p.focus==="Competition"?"An if / else chooses the path.":p.focus==="Data"?"The program compares values to a target.":"A sequence (and a repeat) sets the plan."; }
+function act(p){ if(p.c) return esc(p.c.act); return p.kit==="vexiq"?"Motors move, the Touch LED and Brain screen respond.":"Motors move; the hub lights, sounds or displays."; }
+function realWorld(p){ if(p.c) return p.c.real; return p.la==="colour-sorter"?"Optical sorters at recycling facilities shine light on each item and flick it onto the right belt — thousands of decisions a minute.":p.focus==="Competition"?"Robotics competitions mirror how engineering teams work: plan, build, test, iterate, present.":p.focus==="Data"?"Fitness trackers, weather stations and smart farms all collect sensor data and act on it.":p.focus==="Engineering"?"Engineers never get it right first time: prototype, test, improve is the whole job.":"Automatic doors, traffic lights and vending machines all run a programmed sequence with a decision in it."; }
+function stem(p){ if(p.c) return p.c.stem; return p.focus==="Engineering"?"Forces, structures and simple machines (levers, gears, wheels); fair testing; measuring change.":p.focus==="Data"?"Variables as containers for numbers; comparing values; representing data on a display or graph.":p.focus==="Sensors"?"How a sensor turns light, distance or touch into a number; ranges and thresholds; angles for motors.":"Sequencing, repetition and branching; cause and effect; degrees and timing for motors."; }
+function vocab(p){ if(p.c) return p.c.vocab; return (p.band==="Prep"||p.band==="1–2")?"input, output, sequence, repeat, sensor, motor":p.band==="7–8"?"input, output, condition, loop, variable, function, debug, trace":"input, output, algorithm, condition, loop, variable, debug"; }
 function codeSample(p){
   if(p.kit==="prime") return `SPIKE Prime · Word Blocks (Stage B pattern)
 when program starts
@@ -696,6 +668,8 @@ when program starts
 }
 // VEX IQ: the same program as Blocks and as the Python that VEXcode's Code Viewer shows beside them.
 function codeViewerHTML(p){
+  if(p.c){ const c=p.c.code||{}; if(!c.blocks) return `<div class="panel"><h3 style="font-size:12px;letter-spacing:1.5px;color:var(--teal-d)">CODE THIS LESSON</h3><p class="p" style="margin:8px 0 0">${c.note||"No new code this lesson."}</p></div>`;
+    return `<div class="cv"><div class="cv-head"><span>Blocks</span><span>Code Viewer · Python</span></div><div class="cv-body">${c.blocks}<pre class="cv-p">${c.py||""}</pre></div><div class="cv-foot">${c.note||""} In VEXcode IQ, open <strong>Code Viewer</strong> (the &lt;&gt; button) while students build with blocks — the Python writes itself beside them.</div></div>`; }
   const blk = `<div class="cv-b"><div class="bk hat">when started</div><div class="bk mo">set <i>Motor1</i> velocity to <i>100</i> %</div><div class="bk ct">repeat <i>8</i><div class="in"><div class="bk ct">if <span class="bk se">Optical2 detects <i>yellow</i> ?</span> then<div class="in"><div class="bk mo">spin <i>Motor1</i> <i>reverse</i> for <i>180</i> degrees ▸</div></div>else<div class="in"><div class="bk mo">spin <i>Motor1</i> <i>forward</i> for <i>180</i> degrees ▸</div></div></div><div class="bk ct">wait <i>1</i> seconds</div></div></div></div>`;
   const py = `<span class="k">from</span> vex <span class="k">import</span> *
 brain = Brain()
@@ -758,7 +732,7 @@ const HW = {
  "Colour Sorter":["brain","motor","optical","touchled"]
 };
 const HW_VEX_UNIT = {"Cube Collector":["brain","motor4","controller"],"Treasure Hunt":["brain","motor4","optical"],"Tug of War":["brain","motor2"],"Team Freeze Tag":["brain","motor2","controller","bumper","touchled"],"Castle Crasher":["brain","motor2","optical","distance"],"Up and Over":["brain","motor4","controller"],"Robot Soccer":["brain","motor4","controller"],"Competition 101 · VIQRC Level Up":["brain","motor4","controller","optical","distance"]};
-function hwFor(p){ return HW[p.name] || HW_VEX_UNIT[p.unit] || (p.kit==="vexiq"?["brain","motor2"]:["hub","motor"]); }
+function hwFor(p){ if(p.hw) return p.hw; return HW[p.name] || HW_VEX_UNIT[p.unit] || (p.kit==="vexiq"?["brain","motor2"]:["hub","motor"]); }
 function hwHTML(p,big){
   return '<div class="hw'+(big?" big":"")+'" aria-label="Hardware required">'+hwFor(p).map(k=>{const i=HW_ICON[k]; return '<span class="hwi" title="'+esc(i[0])+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i[1]+'</svg>'+(big?'<b>'+esc(i[0])+'</b>':'')+'</span>';}).join("")+'</div>';
 }
@@ -766,6 +740,7 @@ function hwHTML(p,big){
 
 // ---------- Check yourself: 3 questions per project; wrong → back to the explainer ----------
 function quizFor(p){
+  if(p.c) return p.c.quiz.map(c=>({q:c[0],why:c[1],a:c[2][0],opts:shuffle(c[2].slice()),back:"video"}));
   const hw = hwFor(p); const sensorNames={colour:"Colour sensor",distance:"Distance sensor",force:"Force sensor",optical:"Optical sensor",bumper:"Bumper switch",gyro:"Hub motion sensor",touchled:"Touch LED"};
   const sensors = hw.filter(h=>sensorNames[h]); const q=[];
   const motors = hw.find(h=>/^motor/.test(h)); const nMot = {motor:"1",motor2:"2",motor3:"3",motor4:"4"}[motors];
