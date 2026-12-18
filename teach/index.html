@@ -199,13 +199,47 @@ th{font-size:10.5px;letter-spacing:1.5px;color:var(--mute);border-top:none}
 .stepbar .dots{display:flex;gap:6px}.stepbar .dots span{width:14px;height:14px;border-radius:50%;background:var(--line);cursor:pointer}
 .stepbar .dots span.done{background:var(--teal)}.stepbar .dots span.now{background:var(--yellow);box-shadow:0 0 0 3px var(--yellow-l)}
 .stepname{font-weight:800;font-size:12px;letter-spacing:1px;color:var(--mute);margin-right:auto}
+.askbtn{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--orange);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-weight:800;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.2);min-height:48px}
+.ask{position:fixed;right:16px;bottom:76px;width:min(420px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 100px));background:var(--card);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:21;display:flex;flex-direction:column;overflow:hidden}
+.ask[hidden]{display:none}
+.ask-h{background:var(--navy);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.ask-h button{background:transparent;border:none;color:#fff;font-size:18px;min-width:44px;min-height:44px}
+.ask input{margin:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
+.ask-res{overflow:auto;padding:0 10px 10px;display:flex;flex-direction:column;gap:8px}
+.qa{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.qa b{display:block;font-family:Quicksand,sans-serif;font-weight:700;font-size:14px;margin-bottom:4px}
+.qa p{margin:0 0 6px;font-family:Quicksand,sans-serif;font-weight:600;font-size:13px;line-height:1.4}
+.qa .src{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:700}
+.ask-f{padding:8px 12px;border-top:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--mute)}
+.vexstart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 6px}
+@media (max-width:760px){.vexstart{grid-template-columns:1fr}}
+.vexstart .big{text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;text-align:left;border:none;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.vexstart .big b{font-family:Anton,sans-serif;font-weight:400;font-size:22px}
+.vexstart .big span{font-family:Quicksand,sans-serif;font-weight:600;font-size:13px;color:#DCE6F2}
+.mod{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.mod h3{font-family:Anton,sans-serif;font-weight:400;font-size:20px;color:var(--navy);margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+.mod h3 small{font-size:11px;letter-spacing:1.5px;color:var(--teal-d);font-family:Montserrat,sans-serif;font-weight:800}
+.mod ul{margin:6px 0 0 18px;padding:0;font-family:Quicksand,sans-serif;font-weight:600;font-size:13.5px}
+.mod .why{background:var(--yellow-l);color:#8A5A00;border-radius:8px;padding:8px 12px;font-family:Quicksand,sans-serif;font-weight:700;font-size:13px;margin:10px 0}
+.mod .kb a{display:inline-block;margin:4px 8px 0 0;font-size:12.5px;font-weight:700}
 .foot{padding:40px 16px 30px;color:var(--mute);font-size:12px;text-align:center;font-family:Quicksand,sans-serif;font-weight:600}
 </style>
 <section class="detail" id="detail" aria-live="polite"></section>
 
+<section class="detail" id="help" aria-live="polite"></section>
+
+<button id="askbtn" class="askbtn" aria-expanded="false">? Ask</button>
+<aside id="ask" class="ask" hidden>
+  <div class="ask-h"><b>Ask — VEX IQ help</b><button id="askclose" aria-label="Close">✕</button></div>
+  <input id="askq" type="search" placeholder="Type your question… e.g. brain won't connect" aria-label="Search help">
+  <div id="askres" class="ask-res"></div>
+  <div class="ask-f">Not answered? <a href="mailto:robotics@littlealphas.com.au?subject=Teacher%20Hub%20question">Message Little Alphas</a> (robotics@littlealphas.com.au) · <a id="ask-forum" href="https://www.vexforum.com/c/vex-iq/" target="_blank" rel="noopener">VEX Forum</a> · <a href="https://kb.vex.com/hc/en-us/categories/360002324792-IQ" target="_blank" rel="noopener">VEX Knowledge Base</a></div>
+</aside>
+
 <footer class="foot">Little Alphas Robotics Club · Gold Coast · Prototype v0.1 · Content for projects marked "Indexed" is in production; "Ready to run" projects are complete. LEGO®, SPIKE™ and VEX® are trademarks of their owners; this hub is an independent teacher resource.</footer>
 
 <script src="units.js"></script>
+<script src="vexiq-help.js"></script>
 <script>
 // ---------- Australian Curriculum v9.0 — Digital Technologies ----------
 const AC = {
@@ -486,7 +520,9 @@ function renderList(){
   $("#kitnote").textContent = k.name+" · "+k.years+" · "+k.lang;
   const g = $("#grid"); g.innerHTML = "";
   const pdWrap = $("#pd");
-  if(k.pd && !f.q && !f.year && !f.focus && !f.status){ pdWrap.style.display=""; pdWrap.innerHTML = '<div class="pdhead"><h2>PD in 5 minutes</h2><span>Short videos for the teacher — watch one before the lesson, not a whole day of in-person PD.</span></div><div class="pdrow">'+k.pd.map((v,i)=>'<div class="pdcard"><div class="pdn">'+(i+1)+'</div><div><b>'+esc(v[0])+'</b><p>'+esc(v[1])+'</p><span>▶ '+esc(v[2])+' · in production</span></div></div>').join("")+'</div>'; }
+  const vexEntry = (kit==="vexiq" && !f.q && !f.year && !f.focus && !f.status) ? '<div class="vexstart"><a class="big" href="#vex-start"><b>Start here — 3 hours, no experience needed</b><span>Six 30-minute modules with checks: unbox → connect → build → code → sensors → run a lesson. Every step links to VEX&#39;s official page.</span></a><a class="big" href="#vex-before" style="background:var(--teal-d)"><b>30 minutes before class</b><span>The pre-lesson routine: hardware, software, the project page, the run sheet, the reset, Ask.</span></a></div>' : "";
+  if(vexEntry){ pdWrap.style.display=""; pdWrap.innerHTML = vexEntry; }
+  else if(k.pd && !f.q && !f.year && !f.focus && !f.status){ pdWrap.style.display=""; pdWrap.innerHTML = '<div class="pdhead"><h2>PD in 5 minutes</h2><span>Short videos for the teacher — watch one before the lesson, not a whole day of in-person PD.</span></div><div class="pdrow">'+k.pd.map((v,i)=>'<div class="pdcard"><div class="pdn">'+(i+1)+'</div><div><b>'+esc(v[0])+'</b><p>'+esc(v[1])+'</p><span>▶ '+esc(v[2])+' · in production</span></div></div>').join("")+'</div>'; }
   else { pdWrap.style.display="none"; pdWrap.innerHTML=""; }
   if(!list.length){ g.innerHTML = '<div class="empty">No projects match those filters.</div>'; return; }
   let unit = null;
@@ -806,6 +842,8 @@ function route(){
   const id = location.hash.replace(/^#/,"");
   const p = P.find(x=>x.id===id);
   const lib = $("#library"), hero = $("#hero"), det = $("#detail");
+  $("#help").classList.remove("on"); $("#help").innerHTML="";
+  if(id==="vex-start"||id==="vex-before"){ kit="vexiq"; syncTabs(); helpView(id==="vex-start"?"start":"before"); return; }
   if(p){ kit = p.kit; syncTabs(); renderDetail(p); det.classList.add("on"); lib.style.display="none"; hero.style.display="none"; window.scrollTo(0,0); }
   else { det.classList.remove("on"); det.innerHTML=""; lib.style.display=""; hero.style.display=""; renderList(); }
 }
@@ -816,6 +854,62 @@ $("#f-q").addEventListener("input",e=>{ f.q=e.target.value; renderList(); });
 try{ const s=localStorage.getItem("la-kit"); if(s&&KITS[s]) kit=s; }catch(e){}
 syncTabs(); stats(); route();
 addEventListener("hashchange",route);
+
+// ---------- Ask drawer ----------
+(function(){
+  const btn=$("#askbtn"), box=$("#ask"), q=$("#askq"), res=$("#askres");
+  function score(item,t){ t=t.toLowerCase(); const hay=(item.q+" "+item.a+" "+item.tags).toLowerCase(); return t.split(/\s+/).filter(Boolean).reduce((n,w)=>n+(hay.includes(w)?1:0),0); }
+  function render(t){
+    let list = VEXHELP.QA.slice();
+    if(t.trim()){ list = list.map(i=>[score(i,t),i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]); }
+    else list = list.slice(0,8);
+    res.innerHTML = (list.length?list:[]).map(i=>`<div class="qa"><b>${esc(i.q)}</b><p>${esc(i.a)}</p><div class="src"><a href="${i.kbUrl}" target="_blank" rel="noopener">VEX KB: ${esc(i.kb[0])} →</a><a href="${i.forumUrl}" target="_blank" rel="noopener">VEX Forum answers →</a></div></div>`).join("") + (list.length?"":'<div class="qa"><b>No match yet.</b><p>Try other words (connect, motor, colour, python, rubric), or message Little Alphas below — your question becomes the next answer here.</p></div>') + (t.trim()?"":'<div style="font-size:11.5px;color:var(--mute);font-weight:600;padding:4px 2px">'+VEXHELP.QA.length+' answers · every one links to the official VEX page</div>');
+  }
+  btn.addEventListener("click",()=>{ const open=box.hidden; box.hidden=!open; btn.setAttribute("aria-expanded",String(open)); if(open){ render(q.value); q.focus(); } });
+  $("#askclose").addEventListener("click",()=>{ box.hidden=true; btn.setAttribute("aria-expanded","false"); });
+  q.addEventListener("input",()=>render(q.value));
+})();
+
+// ---------- VEX IQ: Start here & 30 minutes before class ----------
+function helpView(kind){
+  const h=$("#help"), lib=$("#library"), hero=$("#hero"), det=$("#detail");
+  det.classList.remove("on"); lib.style.display="none"; hero.style.display="none"; h.classList.add("on"); window.scrollTo(0,0);
+  if(kind==="start"){
+    const S=VEXHELP.START;
+    h.innerHTML = `<div class="wrap"><div class="crumb"><button id="hback">← VEX IQ projects</button></div>
+      <div class="phead" style="grid-template-columns:1fr"><div><h1>${esc(S.title)}</h1><div class="lead">${esc(S.intro)}</div></div></div>
+      <div class="sec">${S.modules.map(m=>`<div class="mod" id="m${m.n}"><h3><small>MODULE ${m.n} · ${m.min} MIN</small>${esc(m.t)}</h3>
+        <ul>${m.you.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="why">Why: ${esc(m.why)}</div>
+        <div class="kb"><strong style="font-size:11px;letter-spacing:1.5px;color:var(--teal-d)">OFFICIAL VEX PAGES</strong><br>${m.kb.map(k=>`<a href="${VEXHELP.KB+k[1]}" target="_blank" rel="noopener">${esc(k[0])} →</a>`).join("")}</div>
+        <div class="panel qz" style="margin-top:12px" data-mod="${m.n}"><div class="qz-top"><div class="stars">☆ ☆ ☆</div><div class="qz-n">Check · 3 questions</div></div><div class="mbody"></div></div></div>`).join("")}</div>
+      <div class="sec"><div class="callout t">Finished all six? Open any VEX IQ project and run the <strong>30 minutes before class</strong> routine. On class days, Little Alphas answers Ask messages within minutes.</div></div></div>`;
+    h.querySelector("#hback").addEventListener("click",()=>{ location.hash=""; });
+    S.modules.forEach(m=>mountModQuiz(h.querySelector(`[data-mod="${m.n}"]`), m.check.map(c=>({q:c[0],why:c[1],a:c[2][0],opts:shuffle(c[2].slice())})), h.querySelector(`#m${m.n} ul`)));
+  } else {
+    const B=VEXHELP.BEFORE;
+    h.innerHTML = `<div class="wrap"><div class="crumb"><button id="hback">← VEX IQ projects</button></div>
+      <div class="phead" style="grid-template-columns:1fr"><div><h1>${esc(B.title)}</h1><div class="lead">The routine for a teacher who opens the kit 30 minutes before the bell. Print it once; after three lessons you won't need it.</div></div></div>
+      <div class="sec"><div class="panel"><div class="tl">${B.steps.map(st=>`<b>${esc(st[0])}</b><div><strong>${esc(st[1])}.</strong> ${esc(st[2])} ${st.slice(3).filter(Boolean).map(k=>`<a href="${VEXHELP.KB+k[1]}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;margin-left:6px">${esc(k[0])} →</a>`).join("")}</div>`).join("")}</div></div></div>
+      <div class="sec two"><div class="callout">The 30-second reset: Brain off → cables out → cables in until they click → Brain on → reconnect → download again.</div><div class="callout t">Stuck now? Press <strong>? Ask</strong> (bottom right). ${VEXHELP.QA.length} answers, each linked to VEX's official page — or message Little Alphas.</div></div></div>`;
+    h.querySelector("#hback").addEventListener("click",()=>{ location.hash=""; });
+  }
+}
+function mountModQuiz(panel, qs, backEl){
+  let i=0, stars=0; const body=panel.querySelector(".mbody"), st=panel.querySelector(".stars");
+  function show(){
+    if(i>=qs.length){ body.innerHTML=`<div class="qz-done ${stars===qs.length?"ok":""}"><b>${stars} / ${qs.length}</b>${stars===qs.length?"Module done — next one.":"Re-read the three steps above and try again."}<div><button class="copy qagain">Try again</button></div></div>`; body.querySelector(".qagain").addEventListener("click",()=>{i=0;stars=0;st.textContent="☆ ☆ ☆";show();}); return; }
+    const Q=qs[i];
+    body.innerHTML=`<div class="qz-q">${esc(Q.q)}</div><div class="qz-opts">${Q.opts.map(o=>`<button class="qz-o" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="qz-fb"></div>`;
+    body.querySelectorAll(".qz-o").forEach(b=>b.addEventListener("click",()=>{
+      const right=b.dataset.o===Q.a; body.querySelectorAll(".qz-o").forEach(x=>{x.disabled=true; if(x.dataset.o===Q.a) x.classList.add("right");}); if(!right) b.classList.add("wrong"); else stars++;
+      st.textContent="★ ".repeat(stars)+"☆ ".repeat(qs.length-stars);
+      body.querySelector(".qz-fb").innerHTML=`<div class="${right?"good":"bad"}"><b>${right?"That's it.":"Not quite."}</b> ${esc(Q.why)}</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${right?"":'<button class="copy qback" style="background:var(--navy);color:#fff">↩ Back to the steps</button>'}<button class="copy qnext">${right?"Next →":"Re-read — next →"}</button></div>`;
+      body.querySelector(".qnext").addEventListener("click",()=>{i++;show();});
+      const bb=body.querySelector(".qback"); if(bb) bb.addEventListener("click",()=>{ backEl.scrollIntoView({behavior:"smooth",block:"center"}); backEl.classList.remove("pulse"); void backEl.offsetWidth; backEl.classList.add("pulse"); });
+    }));
+  }
+  show();
+}
 addEventListener("claude:export",e=>e.detail.setRows("#grid",P.map(p=>({Kit:KITS[p.kit].name,Unit:p.unit,Project:p.name,Years:p.band,Focus:p.focus,Time:p.time,"AC v9.0":codesFor(p).join(" "),Status:p.status}))));
 </script>
 </body>
