@@ -54,3 +54,12 @@ Codes are assigned by year band + focus (see `BANDS` in `index.html`): core algo
 every project; "define problem / generate designs" codes for Engineering and Competition projects; "evaluate"
 codes for culminating projects and competitions; "digital systems" for sensor projects. 18 v9.0 codes in use.
 To be checked once by a Head of Curriculum.
+
+
+## Update — 19 Dec 2026: teacher support layer
+- **Start here (3 h)** per kit: `#essential-start`, `#prime-start`, `#vexiq-start` — six 30-min modules, each with official links and a 3-question check that sends you back to the steps when wrong.
+- **30 minutes before class** per kit: `#essential-before`, `#prime-before`, `#vexiq-before`.
+- **? Ask** drawer on every page, kit-aware: VEX IQ 40 answers (each → VEX Knowledge Base article + VEX Forum search); SPIKE Prime/Essential ~33 answers (each → LEGO Education en-au FAQ / Bluetooth / Start / lessons page). "Message Little Alphas" fallback → robotics@littlealphas.com.au.
+- Content files: `vexiq-help.js` (VEXHELP), `spike-help.js` (SPIKEHELP.prime / .essential). Add an answer = add one object to QA.
+- Competition 101 unit renamed to the 2026–27 game **Level Up** (was Mix & Match).
+- Next: live chat (option: free Tawk.to widget — Tatiana answers from phone; needs her account) → later an AI assistant trained on the QA + project pages; hand-written quizzes for Ready projects; own photos; hosting + sub-domain decision.
