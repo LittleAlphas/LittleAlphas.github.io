@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colour Sorter — the STEM behind it</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.p *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="p" style="width:1123px;height:794px;background:#FFFFFF;font-family:Montserrat,system-ui,sans-serif;color:#1E2430;display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="background:#223A5E;color:#FFFFFF;padding:22px 52px;display:flex;align-items:center;gap:18px">
+    <div style="font-family:Anton,sans-serif;font-size:40px;line-height:1;color:#F3B13C">03</div>
+    <div>
+      <div style="font-weight:700;font-size:11px;letter-spacing:2.5px;color:#BFE6E1">VEX IQ · PROJECT 1 · COLOUR SORTER</div>
+      <h1 style="font-family:Anton,sans-serif;font-weight:400;margin:2px 0 0 0;font-size:34px;line-height:1">THE STEM BEHIND IT</h1>
+    </div>
+  </div>
+
+  <div style="flex:1;padding:26px 52px 0 52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:18px 24px">
+
+    <!-- SCIENCE -->
+    <div style="background:#EAF7F5;border-radius:12px;padding:16px 20px;display:flex;gap:16px">
+      <div style="flex:none;width:52px;height:52px;border-radius:50%;background:#1F7A71;display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:26px;color:#FFFFFF">S</div>
+      <div style="flex:1">
+        <div style="font-weight:800;font-size:11px;letter-spacing:2px;color:#1F7A71">SCIENCE · HOW A ROBOT SEES COLOUR</div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:13.5px;line-height:1.42;margin-top:6px">White light is every colour mixed together. A yellow brick <strong>reflects</strong> the yellow part and <strong>absorbs</strong> the rest — that's why it looks yellow. The Optical Sensor shines its own little white LED on the piece and measures what bounces back. No eyes, no brain: just light in, light out, measured.</div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:10px">
+          <svg aria-hidden="true" width="150" height="54" viewBox="0 0 150 54"><rect x="4" y="14" width="30" height="26" rx="4" fill="#223A5E"/><circle cx="19" cy="27" r="5" fill="#FFFFFF"/><path d="M34 22 L96 22" stroke="#FFFFFF" stroke-width="5"/><path d="M34 22 L96 22" stroke="#8A94A3" stroke-width="2" stroke-dasharray="3 3"/><rect x="98" y="8" width="46" height="38" rx="5" fill="#F3B13C"/><path d="M96 34 L36 34" stroke="#F3B13C" stroke-width="4"/><path d="M44 30 L36 34 L44 38" stroke="#F3B13C" stroke-width="3" fill="none"/></svg>
+          <div style="font-weight:700;font-size:11.5px;color:#5B6472;line-height:1.35">White light goes out,<br>only yellow comes back.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TECHNOLOGY -->
+    <div style="background:#F6F8FA;border-radius:12px;padding:16px 20px;display:flex;gap:16px">
+      <div style="flex:none;width:52px;height:52px;border-radius:50%;background:#223A5E;display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:26px;color:#FFFFFF">T</div>
+      <div style="flex:1">
+        <div style="font-weight:800;font-size:11px;letter-spacing:2px;color:#223A5E">TECHNOLOGY · TURNING THE WORLD INTO NUMBERS</div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:13.5px;line-height:1.42;margin-top:6px">A computer can't feel "yellow". The sensor turns the reflected light into a number called <strong>hue</strong> — a position on a colour wheel from 0 to 359. The Brain then compares that number to the ranges it knows. Every sensor in the world does this: it converts something physical into a number a program can test.</div>
+        <div style="margin-top:10px;display:flex;gap:6px;align-items:center">
+          <div style="flex:1;height:14px;border-radius:7px;background:linear-gradient(90deg,#E24A3B 0%,#F3B13C 17%,#3CB043 33%,#2FA69B 50%,#2F6BD6 67%,#8E44AD 83%,#E24A3B 100%)"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:10.5px;color:#5B6472;margin-top:3px"><span>0° red</span><span>60° yellow</span><span>120° green</span><span>240° blue</span><span>359°</span></div>
+      </div>
+    </div>
+
+    <!-- ENGINEERING -->
+    <div style="background:#FDEDE8;border-radius:12px;padding:16px 20px;display:flex;gap:16px">
+      <div style="flex:none;width:52px;height:52px;border-radius:50%;background:#EF6A4E;display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:26px;color:#FFFFFF">E</div>
+      <div style="flex:1">
+        <div style="font-weight:800;font-size:11px;letter-spacing:2px;color:#B8432A">ENGINEERING · THE FLIPPER IS A LEVER</div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:13.5px;line-height:1.42;margin-top:6px">The flipper arm is a <strong>lever</strong> with the motor shaft as its pivot. A short, stiff arm moves fast and hits hard; a long arm reaches further but can flex. Students will discover that <strong>where the sensor sits</strong> matters as much as the code: too high and it reads the piece before it stops; too far and it reads the table.</div>
+        <div style="margin-top:8px;font-weight:700;font-size:12px;color:#B8432A;line-height:1.35">Design question: why turn 180° and back, instead of a full 360°? (Hint: what's on the other side of the pivot?)</div>
+      </div>
+    </div>
+
+    <!-- MATHS -->
+    <div style="background:#FFF4E0;border-radius:12px;padding:16px 20px;display:flex;gap:16px">
+      <div style="flex:none;width:52px;height:52px;border-radius:50%;background:#F3B13C;display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:26px;color:#223A5E">M</div>
+      <div style="flex:1">
+        <div style="font-weight:800;font-size:11px;letter-spacing:2px;color:#8A5A00">MATHS · ANGLES, COUNTS AND RANGES</div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:13.5px;line-height:1.42;margin-top:6px">The Smart Motor counts in <strong>degrees</strong>: 90° is a quarter turn, 180° a half, 360° a whole. The loop counts <strong>pieces</strong>: 8 trips, 8 decisions. And "yellow" isn't one number — it's a <strong>range</strong> (roughly 45°–70° of hue), which is why a sensor can be fooled by orange in bad light.</div>
+        <div style="margin-top:10px;display:flex;gap:14px;align-items:center">
+          <svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" stroke="#223A5E" stroke-width="3" fill="none"/><path d="M23 23 L23 4 A19 19 0 0 1 42 23 Z" fill="#F3B13C"/></svg><span style="font-weight:700;font-size:12px;color:#5B6472">90°</span>
+          <svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" stroke="#223A5E" stroke-width="3" fill="none"/><path d="M23 23 L23 4 A19 19 0 0 1 23 42 Z" fill="#F3B13C"/></svg><span style="font-weight:700;font-size:12px;color:#5B6472">180°</span>
+          <svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="#F3B13C" stroke="#223A5E" stroke-width="3"/></svg><span style="font-weight:700;font-size:12px;color:#5B6472">360°</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin:16px 52px 0 52px;background:#223A5E;color:#FFFFFF;border-radius:10px;padding:11px 18px;font-family:Quicksand,sans-serif;font-weight:700;font-size:13.5px;line-height:1.4"><span style="color:#F3B13C;font-weight:800;letter-spacing:1.5px;font-size:11px;margin-right:10px">IN THE REAL WORLD</span>The same idea — light in, number out, decision, action — sorts recycling, grades apples by ripeness, reads barcodes at the checkout and tells a self-driving car a traffic light is red.</div>
+
+  <div style="padding:14px 52px 18px 52px;display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:#8A94A3">
+    <span>Little Alphas Robotics Club · VEX IQ Project 1 · Colour Sorter</span><span>Page 4</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

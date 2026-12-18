@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colour Sorter — troubleshooting card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.p *{box-sizing:border-box}
+.row{display:grid;grid-template-columns:1.05fr 1fr 1.45fr;gap:14px;padding:7px 16px;border-top:1px solid #E6EBF1;font-family:Quicksand,sans-serif;font-weight:600;font-size:11.8px;line-height:1.35;align-items:start}
+</style>
+</helmet>
+<div class="p" style="width:1123px;height:794px;background:#FFFFFF;font-family:Montserrat,system-ui,sans-serif;color:#1E2430;display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="background:#223A5E;color:#FFFFFF;padding:22px 52px;display:flex;align-items:center;gap:18px">
+    <div style="font-family:Anton,sans-serif;font-size:40px;line-height:1;color:#F3B13C">10</div>
+    <div style="flex:1">
+      <div style="font-weight:700;font-size:11px;letter-spacing:2.5px;color:#BFE6E1">VEX IQ · PROJECT 1 · COLOUR SORTER · FOR THE TEACHER</div>
+      <h1 style="font-family:Anton,sans-serif;font-weight:400;margin:2px 0 0 0;font-size:32px;line-height:1">TROUBLESHOOTING — WHAT ACTUALLY GOES WRONG</h1>
+    </div>
+    <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:12px;color:#BFE6E1;max-width:230px;line-height:1.3;text-align:right">Pin this next to the kits. First question, always: which beat is broken — Sense, Decide or Act?</div>
+  </div>
+
+  <div style="flex:1;padding:14px 52px 0 52px;min-height:0">
+    <div style="border:2px solid #D9E2EC;border-radius:12px;overflow:hidden">
+      <div class="row" style="border-top:none;background:#F6F8FA;font-family:Montserrat,sans-serif;font-weight:800;font-size:10px;letter-spacing:1.5px;color:#5B6472;padding:8px 16px"><div>WHAT YOU SEE</div><div>WHAT IT USUALLY MEANS</div><div>WHAT TO DO (IN ORDER)</div></div>
+
+      <div class="row"><div><span style="display:inline-block;background:#EF6A4E;color:#FFF;font-weight:800;font-size:10px;padding:2px 7px;border-radius:4px;margin-right:6px">ACT</span><strong>Nothing happens</strong> when play is pressed.</div><div>Program not on the Brain, wrong slot selected, or Brain asleep.</div><div>1 · Brain on? Screen lit? &nbsp;2 · Download again, watch for "Download complete". &nbsp;3 · On the Brain, choose the right slot (the name shows on screen), then press the ✓ button.</div></div>
+
+      <div class="row"><div><span style="display:inline-block;background:#EF6A4E;color:#FFF;font-weight:800;font-size:10px;padding:2px 7px;border-radius:4px;margin-right:6px">ACT</span><strong>Motor doesn't spin</strong>, but the LED / screen work.</div><div>Cable not clicked into Port 1, or the device is set to a different port in VEXcode.</div><div>1 · Push the cable in until it clicks, both ends. &nbsp;2 · VEXcode → Devices: Motor must say <strong>Port 1</strong>. &nbsp;3 · Try a different cable.</div></div>
+
+      <div class="row"><div><span style="display:inline-block;background:#3EB1A6;color:#FFF;font-weight:800;font-size:10px;padding:2px 7px;border-radius:4px;margin-right:6px">SENSE</span><strong>Everything goes right</strong> — yellow never turns left.</div><div>Sensor isn't seeing yellow: too far away, room light too bright, or the sensor LED is off.</div><div>1 · Hold a yellow piece 1–2 cm from the lens; the Brain's Devices screen shows the colour it reads. &nbsp;2 · Move the sensor closer / shade it from windows. &nbsp;3 · In code add <em>optical_2.set_light(LedStateType.ON)</em> at the top.</div></div>
+
+      <div class="row"><div><span style="display:inline-block;background:#3EB1A6;color:#FFF;font-weight:800;font-size:10px;padding:2px 7px;border-radius:4px;margin-right:6px">SENSE</span><strong>Sorts the wrong piece</strong> — reacts to the one before.</div><div>The sensor reads before the new piece arrives, or reads the ramp itself.</div><div>1 · Increase the wait to 1.5 s. &nbsp;2 · Better: Level 3 on page 9 (wait until <em>is_near_object</em>). &nbsp;3 · Check nothing yellow is painted on the ramp behind the sensor spot.</div></div>
+
+      <div class="row"><div><span style="display:inline-block;background:#F3B13C;color:#1E2430;font-weight:800;font-size:10px;padding:2px 7px;border-radius:4px;margin-right:6px">DECIDE</span><strong>Python red error</strong>: "name 'optical_2' is not defined".</div><div>The device wasn't added in the Devices panel, or was named differently.</div><div>1 · Devices → + → Optical → Port 2. &nbsp;2 · Use the exact name VEXcode shows (it may be <em>optical_2</em> or <em>optical_1</em>). &nbsp;3 · Download again.</div></div>
+
+      <div class="row"><div><span style="display:inline-block;background:#F3B13C;color:#1E2430;font-weight:800;font-size:10px;padding:2px 7px;border-radius:4px;margin-right:6px">DECIDE</span><strong>Python error</strong>: "expected an indented block" / "invalid syntax".</div><div>Missing colon after <em>if / else / for</em>, or indentation mixed (tab vs spaces).</div><div>1 · Every <em>if</em>, <em>else</em>, <em>for</em> line ends with <strong>:</strong> &nbsp;2 · Lines under them start with exactly 4 spaces. &nbsp;3 · Delete the line and retype it — faster than hunting the stray character.</div></div>
+
+      <div class="row"><div><span style="display:inline-block;background:#EF6A4E;color:#FFF;font-weight:800;font-size:10px;padding:2px 7px;border-radius:4px;margin-right:6px">ACT</span><strong>Flipper drifts</strong> — fine for 3 pieces, then starts hitting the wall.</div><div>Each 180° isn't quite 180° under load; the error adds up.</div><div>1 · Keep <em>spin_to_position(0)</em> before the loop. &nbsp;2 · Lower velocity to 70 %. &nbsp;3 · Add <em>motor_1.spin_to_position(0, DEGREES)</em> at the end of each loop turn — now every piece starts from centre.</div></div>
+    </div>
+  </div>
+
+  <div style="margin:10px 52px 0 52px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div style="background:#223A5E;color:#FFFFFF;border-radius:10px;padding:8px 14px;font-family:Quicksand,sans-serif;font-weight:700;font-size:12px;line-height:1.35"><span style="color:#F3B13C;font-weight:800;letter-spacing:1.5px;font-size:10px;margin-right:8px">THE 30-SECOND RESET</span>Brain off → unplug all three cables → plug back in, click each → Brain on → download again. Fixes about half of everything.</div>
+    <div style="background:#EAF7F5;border-radius:10px;padding:8px 14px;font-family:Quicksand,sans-serif;font-weight:700;font-size:12px;line-height:1.35;color:#1F7A71"><span style="font-weight:800;letter-spacing:1.5px;font-size:10px;margin-right:8px">STILL STUCK?</span>Photo of the Brain screen + photo of the code → message Little Alphas. On class days we reply in minutes.</div>
+  </div>
+
+  <div style="padding:8px 52px 14px 52px;display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:#8A94A3">
+    <span>Little Alphas Robotics Club · VEX IQ Project 1 · Colour Sorter</span><span>Page 11</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

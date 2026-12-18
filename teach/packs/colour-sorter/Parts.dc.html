@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colour Sorter — meet the parts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.p *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="p" style="width:1123px;height:794px;background:#FFFFFF;font-family:Montserrat,system-ui,sans-serif;color:#1E2430;display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="background:#223A5E;color:#FFFFFF;padding:22px 52px;display:flex;align-items:center;gap:18px">
+    <div style="font-family:Anton,sans-serif;font-size:40px;line-height:1;color:#F3B13C">04</div>
+    <div>
+      <div style="font-weight:700;font-size:11px;letter-spacing:2.5px;color:#BFE6E1">VEX IQ · PROJECT 1 · COLOUR SORTER</div>
+      <h1 style="font-family:Anton,sans-serif;font-weight:400;margin:2px 0 0 0;font-size:34px;line-height:1">MEET THE PARTS — AND WHERE YOU'VE SEEN THEM BEFORE</h1>
+    </div>
+  </div>
+
+  <div style="flex:1;padding:26px 52px 0 52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px">
+
+    <!-- BRAIN -->
+    <div style="border:2px solid #D9E2EC;border-radius:12px;padding:14px 16px;display:flex;gap:14px">
+      <div data-picture-slot="contain" style="flex:none;width:118px;height:118px;background:#F6F8FA;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#8A94A3;text-align:center;padding:8px">Photo: IQ Brain</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-family:Anton,sans-serif;font-size:20px;color:#223A5E">IQ Robot Brain</div><div style="font-weight:800;font-size:10px;letter-spacing:1.5px;color:#1F7A71">THE COMPUTER</div></div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:12.5px;line-height:1.4;margin-top:4px">Runs your program, has a small screen and 12 numbered Smart Ports. Everything plugs into it. Turn it on with the centre button; the screen shows which program slot is loaded.</div>
+        <div style="margin-top:7px;background:#EAF7F5;border-radius:6px;padding:6px 9px;font-weight:700;font-size:11.5px;color:#1F7A71;line-height:1.35"><span style="letter-spacing:1px;font-size:10px">REAL WORLD</span> · the processor in your phone, the control unit in a washing machine.</div>
+      </div>
+    </div>
+
+    <!-- MOTOR -->
+    <div style="border:2px solid #D9E2EC;border-radius:12px;padding:14px 16px;display:flex;gap:14px">
+      <div data-picture-slot="contain" style="flex:none;width:118px;height:118px;background:#F6F8FA;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#8A94A3;text-align:center;padding:8px">Photo: Smart Motor</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-family:Anton,sans-serif;font-size:20px;color:#223A5E">Smart Motor</div><div style="font-weight:800;font-size:10px;letter-spacing:1.5px;color:#B8432A">OUTPUT · MOVES</div></div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:12.5px;line-height:1.4;margin-top:4px">"Smart" because it <strong>counts</strong> how far it has turned (an encoder inside). That's why you can say "turn exactly 180°" and trust it. Set its speed as a percentage, 0–100.</div>
+        <div style="margin-top:7px;background:#FDEDE8;border-radius:6px;padding:6px 9px;font-weight:700;font-size:11.5px;color:#B8432A;line-height:1.35"><span style="letter-spacing:1px;font-size:10px">REAL WORLD</span> · electric car windows, 3D-printer heads, conveyor belts, a robot arm's joints.</div>
+      </div>
+    </div>
+
+    <!-- OPTICAL -->
+    <div style="border:2px solid #D9E2EC;border-radius:12px;padding:14px 16px;display:flex;gap:14px">
+      <div data-picture-slot="contain" style="flex:none;width:118px;height:118px;background:#F6F8FA;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#8A94A3;text-align:center;padding:8px">Photo: Optical Sensor</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-family:Anton,sans-serif;font-size:20px;color:#223A5E">Optical Sensor</div><div style="font-weight:800;font-size:10px;letter-spacing:1.5px;color:#1F7A71">INPUT · SEES</div></div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:12.5px;line-height:1.4;margin-top:4px">Reports three things: the <strong>colour</strong> it sees, how <strong>bright</strong> the reflection is, and whether an object is <strong>near</strong> (about 10–15 cm). Works best 1–3 cm from the piece with its white LED turned on.</div>
+        <div style="margin-top:7px;background:#EAF7F5;border-radius:6px;padding:6px 9px;font-weight:700;font-size:11.5px;color:#1F7A71;line-height:1.35"><span style="letter-spacing:1px;font-size:10px">REAL WORLD</span> · recycling optical sorters, fruit-grading machines, the sensor that dims your phone screen.</div>
+      </div>
+    </div>
+
+    <!-- TOUCH LED -->
+    <div style="border:2px solid #D9E2EC;border-radius:12px;padding:14px 16px;display:flex;gap:14px">
+      <div data-picture-slot="contain" style="flex:none;width:118px;height:118px;background:#F6F8FA;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#8A94A3;text-align:center;padding:8px">Photo: Touch LED</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-family:Anton,sans-serif;font-size:20px;color:#223A5E">Touch LED</div><div style="font-weight:800;font-size:10px;letter-spacing:1.5px;color:#8A5A00">INPUT + OUTPUT</div></div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:12.5px;line-height:1.4;margin-top:4px">A button that is also a light. Today it's our output: it glows the colour the robot just saw, so you can check the decision without reading the screen. Later it can be the start button.</div>
+        <div style="margin-top:7px;background:#FFF4E0;border-radius:6px;padding:6px 9px;font-weight:700;font-size:11.5px;color:#8A5A00;line-height:1.35"><span style="letter-spacing:1px;font-size:10px">REAL WORLD</span> · car-park bay lights (green free / red taken), a lift button that lights when pressed.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- plug map -->
+  <div style="margin:16px 52px 0 52px;background:#223A5E;color:#FFFFFF;border-radius:10px;padding:12px 18px;display:flex;align-items:center;gap:22px">
+    <div style="font-weight:800;font-size:11px;letter-spacing:2px;color:#F3B13C;flex:none">PLUG MAP</div>
+    <div style="display:flex;gap:10px;flex:1">
+      <div style="flex:1;background:#2E4A75;border-radius:6px;padding:7px 10px;font-weight:700;font-size:12.5px"><span style="font-family:Anton,sans-serif;color:#F3B13C;margin-right:8px">PORT 1</span>Smart Motor (flipper)</div>
+      <div style="flex:1;background:#2E4A75;border-radius:6px;padding:7px 10px;font-weight:700;font-size:12.5px"><span style="font-family:Anton,sans-serif;color:#F3B13C;margin-right:8px">PORT 2</span>Optical Sensor</div>
+      <div style="flex:1;background:#2E4A75;border-radius:6px;padding:7px 10px;font-weight:700;font-size:12.5px"><span style="font-family:Anton,sans-serif;color:#F3B13C;margin-right:8px">PORT 3</span>Touch LED</div>
+    </div>
+    <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:11.5px;color:#BFE6E1;max-width:230px;line-height:1.3">Same ports in the code on pages 7–8. Change one and the other must change too.</div>
+  </div>
+
+  <div style="padding:14px 52px 18px 52px;display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:#8A94A3">
+    <span>Little Alphas Robotics Club · VEX IQ Project 1 · Colour Sorter</span><span>Page 5</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

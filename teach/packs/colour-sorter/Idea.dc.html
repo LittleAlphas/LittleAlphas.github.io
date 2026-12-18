@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colour Sorter — the main idea</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.p *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="p" style="width:1123px;height:794px;background:#FFFFFF;font-family:Montserrat,system-ui,sans-serif;color:#1E2430;display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="background:#223A5E;color:#FFFFFF;padding:22px 52px;display:flex;align-items:center;gap:18px">
+    <div style="font-family:Anton,sans-serif;font-size:40px;line-height:1;color:#F3B13C">02</div>
+    <div>
+      <div style="font-weight:700;font-size:11px;letter-spacing:2.5px;color:#BFE6E1">VEX IQ · PROJECT 1 · COLOUR SORTER</div>
+      <h1 style="font-family:Anton,sans-serif;font-weight:400;margin:2px 0 0 0;font-size:34px;line-height:1">THE MAIN IDEA: SENSE → DECIDE → ACT</h1>
+    </div>
+  </div>
+
+  <div style="flex:1;padding:28px 52px 0 52px;display:flex;flex-direction:column;gap:22px">
+    <p style="margin:0;font-family:Quicksand,sans-serif;font-weight:600;font-size:16.5px;line-height:1.45;max-width:980px">Every robot in the world — a vacuum robot, a self-driving car, a Mars rover — runs the same three-beat rhythm over and over. Once students can spot it, they can read any robot program.</p>
+
+    <!-- three boxes -->
+    <div style="display:flex;align-items:stretch;gap:0">
+      <div style="flex:1;background:#EAF7F5;border-radius:12px;padding:18px 20px;border-top:6px solid #3EB1A6">
+        <div style="font-family:Anton,sans-serif;font-size:26px;color:#1F7A71;line-height:1">SENSE</div>
+        <div style="font-weight:700;font-size:11px;letter-spacing:1.5px;color:#5B6472;margin-top:4px">INPUT</div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:14px;line-height:1.4;margin-top:10px">The Optical Sensor shines a light on the piece and reads the colour that bounces back. It turns the real world into a <strong>value</strong> the Brain can use: <em>yellow</em>, <em>blue</em>, <em>red</em>…</div>
+      </div>
+      <div style="width:56px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="34" height="24" viewBox="0 0 34 24"><path d="M0 12 H26 M18 3 L28 12 L18 21" stroke="#223A5E" stroke-width="3" fill="none"/></svg></div>
+      <div style="flex:1;background:#FFF4E0;border-radius:12px;padding:18px 20px;border-top:6px solid #F3B13C">
+        <div style="font-family:Anton,sans-serif;font-size:26px;color:#8A5A00;line-height:1">DECIDE</div>
+        <div style="font-weight:700;font-size:11px;letter-spacing:1.5px;color:#5B6472;margin-top:4px">CONDITION</div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:14px;line-height:1.4;margin-top:10px">The Brain asks one question: <strong>Is it yellow?</strong> If the answer is yes it picks one path; if no, the other. In code this is an <strong>if / else</strong>.</div>
+      </div>
+      <div style="width:56px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="34" height="24" viewBox="0 0 34 24"><path d="M0 12 H26 M18 3 L28 12 L18 21" stroke="#223A5E" stroke-width="3" fill="none"/></svg></div>
+      <div style="flex:1;background:#FDEDE8;border-radius:12px;padding:18px 20px;border-top:6px solid #EF6A4E">
+        <div style="font-family:Anton,sans-serif;font-size:26px;color:#B8432A;line-height:1">ACT</div>
+        <div style="font-weight:700;font-size:11px;letter-spacing:1.5px;color:#5B6472;margin-top:4px">OUTPUT</div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:14px;line-height:1.4;margin-top:10px">The Smart Motor turns the flipper <strong>180° left</strong> or <strong>180° right</strong>, and the Touch LED lights up in the colour it saw. The world changes because of the decision.</div>
+      </div>
+    </div>
+
+    <!-- loop + vocabulary -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+      <div style="border:2px solid #223A5E;border-radius:12px;padding:16px 20px;display:flex;gap:16px;align-items:flex-start">
+        <svg aria-hidden="true" width="54" height="54" viewBox="0 0 54 54"><path d="M27 7 A20 20 0 1 1 9 20" stroke="#223A5E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 9 L10 21 L21 15" stroke="#223A5E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="33" text-anchor="middle" font-family="Anton" font-size="18" fill="#223A5E">8</text></svg>
+        <div>
+          <div style="font-weight:800;font-size:11px;letter-spacing:2px;color:#223A5E">…AND REPEAT</div>
+          <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:14px;line-height:1.4;margin-top:4px">One piece is one trip around the loop. Eight pieces means the robot runs <strong>Sense → Decide → Act</strong> eight times. In code that is a <strong>repeat</strong> (Blocks) or a <strong>for</strong> loop (Python). The same three lines, eight times — the computer never gets bored.</div>
+        </div>
+      </div>
+      <div style="background:#F6F8FA;border-radius:12px;padding:16px 20px">
+        <div style="font-weight:800;font-size:11px;letter-spacing:2px;color:#1F7A71">WORDS WE'LL USE</div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin-top:8px;font-family:Quicksand,sans-serif;font-weight:600;font-size:13px;line-height:1.35">
+          <div><strong style="color:#223A5E">Input</strong> — information coming in from a sensor</div>
+          <div><strong style="color:#223A5E">Output</strong> — something the robot does: move, light, sound</div>
+          <div><strong style="color:#223A5E">Condition</strong> — a yes/no question the program asks</div>
+          <div><strong style="color:#223A5E">Loop</strong> — instructions that repeat</div>
+          <div><strong style="color:#223A5E">Degrees</strong> — how far a motor turns (360° = one full turn)</div>
+          <div><strong style="color:#223A5E">Debug</strong> — find and fix what's going wrong</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#223A5E;color:#FFFFFF;border-radius:10px;padding:12px 18px;font-family:Quicksand,sans-serif;font-weight:700;font-size:14px;line-height:1.4"><span style="color:#F3B13C;font-weight:800;letter-spacing:1.5px;font-size:11px;margin-right:10px">ASK THE CLASS</span>Where else have you seen Sense → Decide → Act today? (Automatic doors. The fridge light. A thermostat. Your phone screen turning on when you lift it.)</div>
+  </div>
+
+  <div style="padding:14px 52px 18px 52px;display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:#8A94A3">
+    <span>Little Alphas Robotics Club · VEX IQ Project 1 · Colour Sorter</span><span>Page 3</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

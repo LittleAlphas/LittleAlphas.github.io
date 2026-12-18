@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colour Sorter — code it in Blocks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.p *{box-sizing:border-box}
+.b{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:7px;font-weight:700;font-size:13px;color:#FFFFFF;white-space:nowrap}
+.v{background:rgba(255,255,255,0.92);color:#1E2430;border-radius:12px;padding:2px 9px;font-size:12px}
+</style>
+</helmet>
+<div class="p" style="width:1123px;height:794px;background:#FFFFFF;font-family:Montserrat,system-ui,sans-serif;color:#1E2430;display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="background:#223A5E;color:#FFFFFF;padding:22px 52px;display:flex;align-items:center;gap:18px">
+    <div style="font-family:Anton,sans-serif;font-size:40px;line-height:1;color:#F3B13C">06</div>
+    <div>
+      <div style="font-weight:700;font-size:11px;letter-spacing:2.5px;color:#BFE6E1">VEX IQ · PROJECT 1 · COLOUR SORTER</div>
+      <h1 style="font-family:Anton,sans-serif;font-weight:400;margin:2px 0 0 0;font-size:34px;line-height:1">CODE IT — VEXCODE IQ BLOCKS, THREE STAGES</h1>
+    </div>
+  </div>
+
+  <div style="flex:1;padding:22px 52px 0 52px;display:grid;grid-template-columns:1.25fr 1fr;gap:30px">
+
+    <!-- program -->
+    <div>
+      <div style="display:flex;align-items:center;gap:10px"><div style="font-weight:800;font-size:11px;letter-spacing:2px;color:#1F7A71">STAGE B · THE WORKING SORTER</div><div style="font-weight:600;font-size:11px;color:#8A94A3">(what the program looks like in VEXcode IQ)</div></div>
+      <div style="margin-top:10px;background:#F6F8FA;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:5px;align-items:flex-start">
+        <div class="b" style="background:#F2B705;color:#1E2430;border-radius:14px 14px 7px 7px">▶ when started</div>
+        <div class="b" style="background:#2F6BD6">set <span class="v">Motor1 ▾</span> velocity to <span class="v">100</span> %</div>
+        <div class="b" style="background:#2F6BD6">spin <span class="v">Motor1 ▾</span> to position <span class="v">0</span> degrees</div>
+        <div style="background:#E8891D;border-radius:8px;padding:7px 10px 7px 12px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;width:100%">
+          <div style="font-weight:700;font-size:13px;color:#FFFFFF">repeat <span class="v">8</span></div>
+          <div style="margin-left:16px;background:#E8891D;border-left:3px solid #FFFFFF;padding:4px 0 4px 10px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;width:calc(100% - 16px)">
+            <div style="font-weight:700;font-size:13px;color:#FFFFFF">if <span class="b" style="background:#3EB1A6;padding:4px 10px;border-radius:14px">Optical2 ▾ detects <span class="v" style="background:#F3B13C;color:#1E2430">yellow ▾</span> ?</span> then</div>
+            <div class="b" style="background:#2F6BD6;margin-left:16px">spin <span class="v">Motor1 ▾</span> <span class="v">reverse ▾</span> for <span class="v">180</span> degrees ▸</div>
+            <div style="font-weight:700;font-size:13px;color:#FFFFFF">else</div>
+            <div class="b" style="background:#2F6BD6;margin-left:16px">spin <span class="v">Motor1 ▾</span> <span class="v">forward ▾</span> for <span class="v">180</span> degrees ▸</div>
+            <div class="b" style="background:#E8891D;padding-left:0">wait <span class="v">1</span> seconds</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <div style="border:1.5px solid #D9E2EC;border-radius:8px;padding:9px 12px"><div style="font-weight:800;font-size:10px;letter-spacing:1.5px;color:#1F7A71">STAGE A · START HERE (10 MIN)</div><div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:12px;line-height:1.35;margin-top:3px">Just the motor: <em>when started → spin forward 180° → wait 1 s → spin reverse 180°</em>. Prove the flipper moves and comes back before adding any thinking.</div></div>
+        <div style="border:1.5px solid #D9E2EC;border-radius:8px;padding:9px 12px"><div style="font-weight:800;font-size:10px;letter-spacing:1.5px;color:#B8432A">STAGE C · MAKE IT TALK (10 MIN)</div><div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:12px;line-height:1.35;margin-top:3px">Inside each branch add <em>set TouchLED3 colour to yellow / blue</em> and <em>play sound</em>. Now anyone watching can see the decision.</div></div>
+      </div>
+    </div>
+
+    <!-- read it like a sentence -->
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-weight:800;font-size:11px;letter-spacing:2px;color:#1F7A71">READ IT LIKE A SENTENCE</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-family:Quicksand,sans-serif;font-weight:600;font-size:13px;line-height:1.4">
+        <div style="display:flex;gap:10px"><div style="flex:none;width:12px;height:12px;border-radius:3px;background:#F2B705;margin-top:4px"></div><div><strong>When started</strong> — everything below runs once you press play.</div></div>
+        <div style="display:flex;gap:10px"><div style="flex:none;width:12px;height:12px;border-radius:3px;background:#2F6BD6;margin-top:4px"></div><div><strong>Set velocity 100 %, go to position 0</strong> — full speed, and make sure the flipper starts in the middle every time. <em>Without this the robot drifts after a few goes.</em></div></div>
+        <div style="display:flex;gap:10px"><div style="flex:none;width:12px;height:12px;border-radius:3px;background:#E8891D;margin-top:4px"></div><div><strong>Repeat 8</strong> — one trip around for each piece on the ramp.</div></div>
+        <div style="display:flex;gap:10px"><div style="flex:none;width:12px;height:12px;border-radius:3px;background:#3EB1A6;margin-top:4px"></div><div><strong>If Optical detects yellow</strong> — the question. Only one of the two paths below runs.</div></div>
+        <div style="display:flex;gap:10px"><div style="flex:none;width:12px;height:12px;border-radius:3px;background:#2F6BD6;margin-top:4px"></div><div><strong>Reverse 180° / forward 180°</strong> — left for yellow, right for everything else. The <strong>▸</strong> means "finish the turn before moving on".</div></div>
+        <div style="display:flex;gap:10px"><div style="flex:none;width:12px;height:12px;border-radius:3px;background:#E8891D;margin-top:4px"></div><div><strong>Wait 1 s</strong> — gives the next piece time to slide down to the sensor.</div></div>
+      </div>
+
+      <div style="margin-top:auto;background:#EAF7F5;border-radius:10px;padding:12px 14px">
+        <div style="font-weight:800;font-size:10.5px;letter-spacing:1.5px;color:#1F7A71">TEACHER · WHAT TO SAY IF IT DOESN'T WORK</div>
+        <div style="font-family:Quicksand,sans-serif;font-weight:600;font-size:12px;line-height:1.4;margin-top:4px">"Which of the three beats is broken — sensing, deciding or acting? Hold a yellow piece under the sensor and watch the Brain screen. Does it <em>see</em> yellow? Then the problem is in the deciding or acting part."</div>
+      </div>
+      <div style="background:#FFF4E0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:11.5px;color:#8A5A00;line-height:1.35">Device setup first: in VEXcode IQ click <strong>Devices → Add</strong>: Motor on Port 1, Optical on Port 2, Touch LED on Port 3. The blocks won't appear until the devices exist.</div>
+    </div>
+  </div>
+
+  <div style="padding:14px 52px 18px 52px;display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:#8A94A3">
+    <span>Little Alphas Robotics Club · VEX IQ Project 1 · Colour Sorter</span><span>Page 7</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

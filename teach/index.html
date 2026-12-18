@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Alphas Teacher Hub</title>
+<meta name="claude:search" content="A teacher hub for classroom robotics in Australian schools. Tabs for LEGO SPIKE Essential, SPIKE Prime and VEX IQ list every official project; each opens a page with a plain-English explainer, Australian Curriculum v9.0 Digital Technologies links, a rubric, assessment evidence and a minute-by-minute run sheet. A prototype of a curriculum-mapping and lesson-support site, like a teacher dashboard or lesson library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#3EB1A6;--teal-d:#1F7A71;--teal-l:#EAF7F5;--navy:#223A5E;--navy-d:#182A45;--orange:#EF6A4E;--orange-l:#FDEDE8;--yellow:#F3B13C;--yellow-l:#FFF4E0;--ink:#1E2430;--mute:#5B6472;--line:#D9E2EC;--bg:#F6F8FA;--card:#FFFFFF}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#EEF2F6;--mute:#A6B0BE;--line:#2C3A4F;--bg:#0F1623;--card:#17202F;--teal-l:#12302D;--orange-l:#3A2320;--yellow-l:#3A2E14;--navy:#2A4A78}}
+:root[data-theme="dark"]{--ink:#EEF2F6;--mute:#A6B0BE;--line:#2C3A4F;--bg:#0F1623;--card:#17202F;--teal-l:#12302D;--orange-l:#3A2320;--yellow-l:#3A2E14;--navy:#2A4A78}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:15px;line-height:1.5}
+a{color:var(--teal-d)}
+h1,h2,h3{margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:14px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:2px;font-size:12px}
+.brand b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tab{background:transparent;border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;min-height:44px}
+.tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#0C2A27}
+.hero{background:var(--teal);color:#0C2A27}
+.hero .wrap{padding:28px 16px 24px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:end}
+.hero h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:.95;color:#fff}
+.hero p{font-family:Quicksand,sans-serif;font-weight:700;font-size:17px;margin:12px 0 0;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#fff;color:var(--navy-d);border-radius:10px;padding:10px 12px}
+.stat b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;display:block;line-height:1}
+.stat span{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1F7A71}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 48 48" fill="none"><rect x="11" y="15" width="26" height="22" rx="6" fill="#3EB1A6"/><rect x="22.5" y="6" width="3" height="7" rx="1.5" fill="#F3B13C"/><circle cx="24" cy="5" r="3" fill="#F3B13C"/><circle cx="19" cy="25" r="3.2" fill="#fff"/><circle cx="29" cy="25" r="3.2" fill="#fff"/><rect x="18" y="31" width="12" height="3" rx="1.5" fill="#223A5E"/></svg>
+      <div>LITTLE ALPHAS<br><b>TEACHER HUB</b></div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Robotics kit">
+      <button class="tab" role="tab" data-kit="essential" aria-selected="true">SPIKE Essential</button>
+      <button class="tab" role="tab" data-kit="prime" aria-selected="false">SPIKE Prime</button>
+      <button class="tab" role="tab" data-kit="vexiq" aria-selected="false">VEX IQ</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div>
+      <h1 id="hero-title">Run any robotics project. No PD required.</h1>
+      <p id="hero-sub">Every official project for the kits in your cupboard, already mapped to the Australian Curriculum v9.0, with the rubric, the assessment evidence and a minute-by-minute run sheet. Open it, press play, walk the room.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="st-projects">0</b><span>PROJECTS</span></div>
+      <div class="stat"><b id="st-codes">0</b><span>AC v9.0 LINKS</span></div>
+      <div class="stat"><b>Prep–8</b><span>YEAR LEVELS</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 16px 6px}
+.filters label{font-size:12px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:6px}
+.filters select,.filters input{font:inherit;font-size:14px;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+.filters input{min-width:220px}
+.kitnote{font-family:Quicksand,sans-serif;font-weight:600;color:var(--mute);font-size:13.5px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;padding:10px 0 40px}
+.unit{grid-column:1/-1;margin-top:14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.unit h2{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--navy)}
+.unit span{font-family:Quicksand,sans-serif;font-weight:600;color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:8px;min-height:150px}
+.card:hover{border-color:var(--teal)}
+.card .t{font-family:Anton,sans-serif;font-size:19px;line-height:1.1;color:var(--navy)}
+.card .d{font-family:Quicksand,sans-serif;font-weight:600;font-size:13px;color:var(--mute);flex:1}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:10.5px;font-weight:800;letter-spacing:.6px;padding:3px 7px;border-radius:5px;background:var(--teal-l);color:var(--teal-d)}
+.chip.y{background:var(--yellow-l);color:#8A5A00}.chip.o{background:var(--orange-l);color:#B8432A}.chip.n{background:var(--navy);color:#fff}
+.ready{font-size:11px;font-weight:800;color:var(--teal-d);display:flex;align-items:center;gap:5px}
+.ready.soon{color:var(--mute)}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--mute);font-family:Quicksand,sans-serif;font-weight:600}
+</style>
+<section class="filters" id="library">
+  <div class="wrap bar">
+    <label>Year <select id="f-year"><option value="">All</option><option>Prep</option><option>1–2</option><option>3–4</option><option>5–6</option><option>7–8</option></select></label>
+    <label>Focus <select id="f-focus"><option value="">All</option><option>Coding</option><option>Engineering</option><option>Sensors</option><option>Data</option><option>Competition</option></select></label>
+    <label>Status <select id="f-status"><option value="">All</option><option value="ready">Ready to run</option><option value="soon">Indexed</option></select></label>
+    <input id="f-q" type="search" placeholder="Search projects, concepts, AC codes…" aria-label="Search projects">
+    <div class="kitnote" id="kitnote"></div>
+  </div>
+  <div class="wrap"><div id="pd" style="display:none"></div><div class="grid" id="grid"></div></div>
+</section>
+<style>
+.pdhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px}
+.pdhead h2{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--navy)}
+.pdhead span{font-family:Quicksand,sans-serif;font-weight:600;color:var(--mute);font-size:13px}
+.pdrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 6px;min-width:0}
+.pdcard{scroll-snap-align:start;flex:0 0 270px;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px}
+.pdcard .pdn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:#1E2430;font-family:Anton,sans-serif;display:flex;align-items:center;justify-content:center}
+.pdcard b{font-family:Anton,sans-serif;font-weight:400;font-size:16px;line-height:1.1;display:block}
+.pdcard p{margin:4px 0 6px;font-family:Quicksand,sans-serif;font-weight:600;font-size:12px;line-height:1.35;color:#DCE6F2}
+.pdcard span{font-size:11px;font-weight:800;color:var(--yellow)}
+</style>
+
+<style>
+.detail{display:none}
+.detail.on{display:block}
+.crumb{padding:16px 16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.crumb button{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--ink);min-height:44px}
+.phead{padding:18px 16px 0;display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}
+.phead h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1;color:var(--navy)}
+.phead .lead{font-family:Quicksand,sans-serif;font-weight:700;font-size:17px;margin-top:8px}
+.facts{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:13px}
+.facts b{display:block;font-size:10.5px;letter-spacing:1.5px;color:var(--teal-d)}
+.sub{display:flex;gap:6px;flex-wrap:wrap;padding:16px 16px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+.sub button{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--ink);min-height:44px}
+.sub button[aria-current="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sec{padding:18px 16px 0}
+.sec h2{font-family:Anton,sans-serif;font-weight:400;font-size:24px;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec h2 small{font-family:Montserrat,sans-serif;font-weight:800;font-size:11px;letter-spacing:1.5px;color:var(--teal-d)}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.phead,.two,.three{grid-template-columns:1fr}}
+.sda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sda div{border-top:5px solid;border-radius:10px;padding:12px;background:var(--bg)}
+.sda b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;display:block}
+.p{font-family:Quicksand,sans-serif;font-weight:600;font-size:14.5px;margin:0 0 8px}
+.vid{aspect-ratio:16/9;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Quicksand,sans-serif;font-weight:700;text-align:center;padding:20px;flex-direction:column;gap:6px}
+.vid small{opacity:.75;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid var(--line)}
+th{font-size:10.5px;letter-spacing:1.5px;color:var(--mute);border-top:none}
+.code{background:#1E2430;color:#E6EBF1;border-radius:10px;padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;overflow-x:auto}
+.ac{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.ac:first-child{border-top:none}
+.ac code{flex:none;background:var(--navy);color:#fff;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700}
+.ac .why{font-size:12.5px;color:var(--mute);margin-top:3px}
+.tl{display:grid;grid-template-columns:64px 1fr;gap:8px 12px;font-size:13.5px}
+.tl b{font-family:Anton,sans-serif;font-weight:400;color:var(--teal-d);font-size:15px}
+.tl .say{color:var(--mute);font-style:italic}
+.callout{border-left:6px solid var(--yellow);background:var(--yellow-l);border-radius:0 10px 10px 0;padding:10px 14px;font-family:Quicksand,sans-serif;font-weight:700;font-size:13.5px;color:#8A5A00}
+.callout.t{border-color:var(--teal);background:var(--teal-l);color:var(--teal-d)}
+.links a{display:block;padding:8px 0;border-top:1px solid var(--line);font-weight:700;font-size:13.5px}
+.links a:first-child{border-top:none}
+.copy{background:var(--teal);color:#0C2A27;border:none;border-radius:8px;padding:9px 14px;font-weight:800;font-size:12.5px;min-height:44px}
+.foot{padding:40px 16px 30px;color:var(--mute);font-size:12px;text-align:center;font-family:Quicksand,sans-serif;font-weight:600}
+</style>
+<section class="detail" id="detail" aria-live="polite"></section>
+
+<footer class="foot">Little Alphas Robotics Club · Gold Coast · Prototype v0.1 · Content for projects marked "Indexed" is in production; "Ready to run" projects are complete. LEGO®, SPIKE™ and VEX® are trademarks of their owners; this hub is an independent teacher resource.</footer>
+
+<script>
+// ---------- Australian Curriculum v9.0 — Digital Technologies ----------
+const AC = {
+  AC9TDIFP01:"follow and describe algorithms involving a sequence of steps, branching (decisions) and iteration (repetition)",
+  AC9TDIFK01:"recognise and explore digital systems (hardware and software) for a purpose",
+  AC9TDI2P01:"investigate simple problems for known users that can be solved with digital systems",
+  AC9TDI2P02:"follow and describe algorithms involving a sequence of steps, branching (decisions) and iteration (repetition)",
+  AC9TDI2K01:"identify and explore digital systems and their components for a purpose",
+  AC9TDI4P01:"define problems with given design criteria and by co-creating user stories",
+  AC9TDI4P02:"follow and describe algorithms involving sequencing, comparison operators (branching) and iteration",
+  AC9TDI4P04:"implement simple algorithms as visual programs involving control structures and input",
+  AC9TDI4K01:"explore and describe how digital systems are used in everyday life",
+  AC9TDI6P01:"define problems with given or co-developed design criteria and by creating user stories",
+  AC9TDI6P02:"design algorithms involving multiple alternatives (branching) and iteration",
+  AC9TDI6P04:"generate, modify, communicate and evaluate designs",
+  AC9TDI6P05:"implement algorithms as visual programs involving control structures, variables and input",
+  AC9TDI6P06:"evaluate existing and student solutions against the design criteria and user stories and their broader community impact",
+  AC9TDI8P01:"define and decompose real-world problems with design criteria and by creating user stories",
+  AC9TDI8P05:"design algorithms involving nested control structures and represent them using flowcharts and pseudocode",
+  AC9TDI8P06:"trace algorithms to predict output for a given input and to identify errors",
+  AC9TDI8P09:"implement, modify and debug programs involving control structures and functions in a general-purpose programming language"
+};
+const ACURL = "https://v9.australiancurriculum.edu.au/f-10-curriculum/learning-areas/digital-technologies/";
+
+// Which codes a project earns, by year band + focus
+const BANDS = {
+  "Prep":  {core:["AC9TDIFP01","AC9TDIFK01"]},
+  "1–2":   {core:["AC9TDI2P02","AC9TDI2P01"], eng:["AC9TDI2K01"]},
+  "3–4":   {core:["AC9TDI4P04","AC9TDI4P02"], eng:["AC9TDI4P01"], sys:["AC9TDI4K01"]},
+  "5–6":   {core:["AC9TDI6P05","AC9TDI6P02"], eng:["AC9TDI6P01","AC9TDI6P04"], eval:["AC9TDI6P06"]},
+  "7–8":   {core:["AC9TDI8P09","AC9TDI8P05"], eng:["AC9TDI8P01"], eval:["AC9TDI8P06"]}
+};
+
+// ---------- Kits ----------
+const KITS = {
+  essential:{name:"LEGO® SPIKE™ Essential", years:"Prep – Year 4 (Years 5–6 with extension)", app:"LEGO Education SPIKE™ App → Essential", lang:"Icon Blocks → Word Blocks", note:"Lower-primary units are built for Years 1–2 (we run them from Prep); upper-primary units for Years 3–4.", url:"https://education.lego.com/en-au/lessons/?products=SPIKE%E2%84%A2+Essential"},
+  prime:{name:"LEGO® SPIKE™ Prime", years:"Years 5 – 8", app:"LEGO Education SPIKE™ App → Prime", lang:"Word Blocks → Python", note:"All 40 official lessons across 6 units, verified against LEGO Education Australia. LEGO's own pages still cite Australian Curriculum v8.4 codes — this hub maps each lesson to v9.0.", url:"https://education.lego.com/en-au/lessons/?products=SPIKE%E2%84%A2+Prime",
+    pd:[["Hub, app & first connection","Turn on, pair by Bluetooth, download a program, the three buttons. The one thing that goes wrong is pairing — this covers it.","3 min"],
+        ["Motors: degrees, speed, position","Why 'run for 180°' beats 'run for 1 second', what 'go to position 0' fixes, and reading motor port letters.","3 min"],
+        ["Sensors in 4 minutes","Colour (and reflected light), distance, force, and the hub's gyro — what each gives you as a number.","4 min"],
+        ["Word Blocks → Python","The same program in both; what changes (colons, indents, == ) and when to switch a class over.","5 min"],
+        ["Running a kit classroom","Pairs, trays, 'models stay built', the two-minute pack-up, missing-piece policy.","3 min"],
+        ["Assessing with the rubric","How to collect evidence in a 45-minute lesson without stopping teaching; what Achieving looks like.","4 min"]]},
+  vexiq:{name:"VEX IQ (2nd generation)", years:"Years 5 – 8", app:"VEXcode IQ (Blocks / Python) + education.vex.com STEM Labs", lang:"Blocks → Python", note:"STEM Lab Units follow Learn → Practice → Compete, ending in a classroom competition. Little Alphas originals add the explainer layer VEX leaves out.", url:"https://education.vex.com/stemlabs/iq"}
+};
+
+// ---------- Projects ----------
+// status: ready = full pack live; soon = indexed, pack in production
+const P = [];
+function add(kit, unit, band, focus, items){ items.forEach(([name, blurb, extra])=>P.push(Object.assign({kit,unit,band,focus,name,blurb,status:"soon",time:"45 min"},extra||{}))); }
+
+// SPIKE Essential
+add("essential","Great Adventures","1–2","Coding",[
+ ["Boat Trip","Program a motor to take Daniel and Maria on a river adventure — the first sequence of commands.",{time:"30–45 min"}],
+ ["Cave Car","Code a car to drive into a dark cave and light the way — sequencing with a light output."],
+ ["Arctic Ride","Make a snow vehicle move, stop and signal — events and sequence."],
+ ["Animal Alarm","Build an alarm that reacts when an animal is near — the colour sensor as an input."],
+ ["Underwater Quest","Dive a submarine to collect samples — loops and sensor-triggered events."],
+ ["Treehouse Camp","Design a treehouse lift and control it — the unit's culminating project."]
+]);
+add("essential","Amazing Amusement Park","1–2","Engineering",[
+ ["The Fast Lane","Build a ride car and test how design changes speed — define a problem, test a prototype."],
+ ["Classic Carousel","Engineer a carousel that spins safely — structure, motion and fair testing."],
+ ["The Perfect Swing","Tune a swing ride for a nervous rider — iterate on a prototype to meet a user's needs."],
+ ["Snack Stand","Design a snack dispenser for the park — the unit's culminating design project."]
+]);
+add("essential","Happy Traveller","3–4","Coding",[
+ ["River Ferry","Program a ferry to cross and return on command — sequence and timing."],
+ ["Big Bus","Make a bus stop at the right places — loops and the colour sensor."],
+ ["Taxi! Taxi!","Code a taxi to respond to a 'hail' — events and conditions."],
+ ["Hovering Helicopter","Build a rescue helicopter with a winch — motor control and user input."],
+ ["Swamp Boat","Design and program a boat for a shallow swamp — the unit's culminating project."]
+]);
+add("essential","Crazy Carnival Games","3–4","Engineering",[
+ ["Bowling Fun","Engineer a ball launcher and measure results — force, fair tests and data."],
+ ["A-Maze-Ing","Build a tilting maze game — gears, linkages and precise motor moves."],
+ ["High Stick Hockey","Design a flicking hockey stick — levers and timing."],
+ ["Mini Mini-Golf","Create a mini-golf obstacle with a moving part — design criteria and iteration."],
+ ["Junior Pinball","Build a pinball flipper game — the unit's culminating project."]
+]);
+add("essential","Quirky Creations","3–4","Sensors",[
+ ["Big Little Helper","Invent a helper machine for a daily chore — define a user need, prototype, test."],
+ ["Literary Randomizer","Build a story-prompt spinner — randomness and events in code."],
+ ["Good Morning Machine","Create a wake-up contraption — a chain of inputs and outputs."],
+ ["High-Tech Playground","Design playground equipment that reacts to a sensor — inputs and conditions."],
+ ["Winning Goal","Build a goal that celebrates when a ball passes the sensor — colour sensor + sound."],
+ ["Trash Monster Machine","Make a machine that 'eats' and sorts rubbish — the unit's culminating project.",{time:"2 × 45 min"}]
+]);
+
+// SPIKE Prime — lesson list, descriptions, durations and levels verified against education.lego.com/en-au (Dec 2026).
+// LEGO's AU pages still cite Australian Curriculum v8.4 codes (ACTDIP0xx); this hub maps every lesson to v9.0.
+const B="Beginner", I="Intermediate", A="Advanced";
+add("prime","Invention Squad","5–6","Engineering",[
+ ["Help!","Define a problem by observing a scenario — the engineering design process begins with a real user.",{time:"30–45 min",level:B,slug:"prime-invention-squad/help"}],
+ ["Hopper Race","Design multiple prototypes to find the most effective way to move a robot without wheels.",{time:"30–45 min",level:B,slug:"prime-invention-squad/hopper-race"}],
+ ["Super Cleanup","Test two grabber designs and choose the better one against set test criteria.",{time:"30–45 min",level:B,slug:"prime-invention-squad/super-cleanup"}],
+ ["Broken","Work out why something isn't working and fix it — systematic troubleshooting.",{time:"45–90 min",level:A,slug:"prime-invention-squad/broken"}],
+ ["Design for Someone","Use the full design process on a real-world problem related to prostheses — the unit's culminating project.",{time:"120+ min",level:I,slug:"prime-invention-squad/design-for-someone"}],
+ ["Design for You","Practise creativity and invent a desktop helper (uses BricQ Motion Prime or loose bricks).",{time:"45 min",level:B,slug:"prime-invention-squad/design-for-you"}]
+]);
+add("prime","Kickstart a Business","5–6","Coding",[
+ ["Place Your Order","Follow a user-guide video to replicate the actions of a 'quality check' robot — pseudocode first, then code.",{time:"30–45 min",level:B,slug:"prime-kickstart-a-business/place-your-order"}],
+ ["Out of Order","Find and fix mistakes in a program so a Delivery Cart works as intended — debugging.",{time:"30–45 min",level:B,slug:"prime-kickstart-a-business/out-of-order"}],
+ ["Track Your Packages","Remix programming stacks to use an X-Y tracking device to follow a path on paper.",{time:"90–120 min",level:I,slug:"prime-kickstart-a-business/track-your-packages"}],
+ ["Keep It Safe","Use conditions to lock or unlock a safe-deposit box door.",{time:"90–120 min",level:I,slug:"prime-kickstart-a-business/keep-it-safe"}],
+ ["Keep it really safe!","Use compound conditions to reinforce the encryption pattern on a safe-deposit box.",{time:"90–120 min",level:I,slug:"prime-kickstart-a-business/keep-it-really-safe"}],
+ ["Automate it!","Create and program an automated helper that identifies and ships the correct package by colour — the unit's culminating project.",{time:"120+ min",level:I,slug:"prime-kickstart-a-business/automate-it"}],
+ ["Back to Back","Unplugged: write pseudocode for how to build a LEGO model — not all code is on a computer.",{time:"45 min",level:B,slug:"prime-kickstart-a-business/back-to-back",unplugged:true}]
+]);
+add("prime","Life Hacks","7–8","Data",[
+ ["Break Dance","Synchronise a break-dancer robot's motor movements with light and beats — the classic first Prime lesson.",{time:"30–45 min",level:B,slug:"prime-life-hacks/break-dance"}],
+ ["Repeat 5 Times","Use variables to count sit-ups and calories burned in a workout.",{time:"30–45 min",level:B,slug:"prime-life-hacks/repeat-5-times"}],
+ ["Rain or shine?","Build a weather-forecast display from qualitative cloud data.",{time:"30–45 min",level:B,slug:"prime-life-hacks/rain-or-shine"}],
+ ["Wind Speed","Display wind speed using quantitative cloud data.",{time:"30–45 min",level:I,slug:"prime-life-hacks/wind-speed"}],
+ ["Veggie Love","Use live forecast data to decide whether tomato plants need watering this week.",{time:"30–45 min",level:I,slug:"prime-life-hacks/veggie-love"}],
+ ["Brain Game","Record several values at once in an array and compare them — a reaction game.",{time:"45–90 min",level:I,slug:"prime-life-hacks/brain-game"}],
+ ["The Coach","Design, build and program a training coach to improve the process of mastering a skill — the unit's culminating project.",{time:"120+ min",level:I,slug:"prime-life-hacks/the-coach"}],
+ ["Code Your Moves","Unplugged: write pseudocode for a dance move.",{time:"45 min",level:B,slug:"prime-life-hacks/code-your-moves",unplugged:true}]
+]);
+add("prime","Competition Ready","7–8","Competition",[
+ ["Training Camp 1: Driving Around","Build a Practice Driving Base and make precise, controlled movements.",{time:"30–45 min",level:B,slug:"prime-competition-ready/training-camp-1-driving-around"}],
+ ["Training Camp 2: Playing with Objects","Use sensors to control motors and interact with objects on the competition field.",{time:"30–45 min",level:B,slug:"prime-competition-ready/training-camp-2-playing-with-objects"}],
+ ["Training Camp 3: Reacting to Lines","Write Colour Sensor programs to make the Driving Base autonomous.",{time:"30–45 min",level:B,slug:"prime-competition-ready/training-camp-3-reacting-to-lines"}],
+ ["The Guided Mission 2026-27","Coach a team through a real FIRST® LEGO® League mission.",{time:"45–90 min",level:B,slug:"prime-competition-ready/spike-prime-guided-mission-2627"}],
+ ["Assembling an Advanced Driving Base","Work as a team to build and present a strong competition-ready Driving Base (needs the Expansion Set).",{time:"90–120 min",level:I,slug:"prime-competition-ready/assembling-an-advanced-driving-base"}],
+ ["My Code, Our Program","Use My Blocks to write organised programs so the Advanced Driving Base runs quickly and reliably.",{time:"90–120 min",level:A,slug:"prime-competition-ready/my-code-our-program"}],
+ ["Time for an Upgrade","Build motorised tools that help solve competition tasks.",{time:"90–120 min",level:A,slug:"prime-competition-ready/time-for-an-upgrade"}],
+ ["Mission Ready","Use motor control, sensors and organised programs to solve a practice challenge in the shortest time — the unit's culminating challenge.",{time:"120+ min",level:A,slug:"prime-competition-ready/mission-ready"}],
+ ["Mission Training: Creative Problem-Solving","Unplugged: build mission-strategy skills with the design process.",{time:"45 min",level:B,slug:"prime-competition-ready/mission-training-creative-problem-solving",unplugged:true}]
+]);
+add("prime","Training Trackers","7–8","Data",[
+ ["Stretch with Data","Match graph values and explore margins of error qualitatively.",{time:"30–45 min",level:A,slug:"prime-training-trackers/stretch-with-data"}],
+ ["This Is Uphill","Graph the energy used to gain potential energy.",{time:"30–45 min",level:A,slug:"prime-training-trackers/this-is-uphill"}],
+ ["Time for Squat Jumps","Graph potential energy at the peak height of a jump.",{time:"30–45 min",level:A,slug:"prime-training-trackers/time-for-squat-jumps"}],
+ ["Watch Your Steps","Explore kinetic energy during movement at constant speed.",{time:"45–90 min",level:A,slug:"prime-training-trackers/watch-your-steps"}],
+ ["Aim for It","Use variable speed to explore kinetic energy during movement.",{time:"45–90 min",level:A,slug:"prime-training-trackers/aim-for-it"}],
+ ["The Obstacle Course","Show how potential and kinetic energy transfer — the unit's culminating project.",{time:"120+ min",level:A,slug:"prime-training-trackers/the-obstacle-course"}]
+]);
+add("prime","Extra Resources","5–6","Engineering",[
+ ["Pass the Brick","Practise teamwork techniques through four engaging challenges.",{time:"30–45 min",level:B,slug:"prime-extra-resources/pass-the-brick"}],
+ ["Ideas, the LEGO way!","Use LEGO bricks as a unique way to generate creative ideas.",{time:"30–45 min",level:B,slug:"prime-extra-resources/ideas-the-lego-way"}],
+ ["What is this?","Define, customise and communicate the use of a new 'thing'.",{time:"30–45 min",level:B,slug:"prime-extra-resources/what-is-this"}],
+ ["Goal!","Collaborate to build a tabletop challenge and score as many goals as possible.",{time:"30–45 min",level:B,slug:"prime-extra-resources/goal"}]
+]);
+
+// VEX IQ (2nd gen)
+add("vexiq","Little Alphas originals","7–8","Sensors",[
+ ["Colour Sorter","A mini recycling plant: the Optical Sensor reads each piece, a motor flips it into the right bin. Sense → Decide → Act, Blocks → Python.",{status:"ready",time:"2 × 60 min",la:"colour-sorter"}]
+]);
+add("vexiq","Cube Collector","5–6","Competition",[
+ ["Lesson 1 · Introduction","Meet the Cube Collector competition, build the Clawbot, get ready to code."],
+ ["Lesson 2 · Driver Control","Drive the Clawbot with the controller — the driver control program."],
+ ["Lesson 3 · Coding for Autonomous Movements","Plan a path and code it — spin-for blocks and preparing for autonomous."],
+ ["Lesson 4 · Multiple Programs","Custom driver control in Blocks and Python; use several project slots."],
+ ["Lesson 5 · Cube Collector Competition","Compete, score, reflect — the engineering design process in a match."]
+]);
+add("vexiq","Castle Crasher","7–8","Sensors",[
+ ["Lesson 2 · Castle Crasher, No Sensors","Code the drivetrain: calculate turns, adjust velocity, plan a path."],
+ ["Lesson 3 · + Distance Sensor","Use the Distance Sensor and the wait-until block to find castles."],
+ ["Lesson 4 · Creating Algorithms","Combine the Optical Sensor with algorithms to clear the field."],
+ ["Lesson 5 · Castle Crasher Competition","Fully autonomous competition — fastest team to clear the castles."]
+]);
+add("vexiq","Treasure Hunt","5–6","Sensors",[
+ ["Lesson 2 · Claw, No Sensor","Code the drivetrain and claw; path planning with spin-for blocks."],
+ ["Lesson 3 · Claw with Sensor","The Optical Sensor in Blocks and Python; if-then and repeat."],
+ ["Lesson 4 · Treasure Hunt Competition","Prepare, compete, reflect."]
+]);
+add("vexiq","Tug of War","5–6","Engineering",[
+ ["Lesson 2 · Pulling Objects","Force and the BaseBot — what makes a robot pull?"],
+ ["Lesson 3 · Using a Gear Train","Gears, force and mechanical advantage."],
+ ["Lesson 4 · Adding Mass","Centre of mass and traction."],
+ ["Lesson 5 · Tug of War Competition","Compete and debrief."]
+]);
+add("vexiq","Team Freeze Tag","5–6","Engineering",[
+ ["Lesson 2 · Driving with the Controller","Driver control and controller configuration."],
+ ["Lesson 3 · Changing the Wheels","VEX IQ wheel types and their effect on driving."],
+ ["Lesson 4 · Bumper Switch + Touch LED","Add a bumper switch and Touch LED; assign the drivetrain to joysticks."],
+ ["Lesson 5 · Team Freeze Tag Competition","Compete and debrief."]
+]);
+add("vexiq","Up and Over","7–8","Engineering",[
+ ["Lesson 2 · Claw Design","Design a claw; scout the competition."],
+ ["Lesson 3 · Arm Design","Design and test an arm."],
+ ["Lesson 4 · Motor Groups","Motor groups; choosing a driver."],
+ ["Lesson 5 · Up and Over Competition","Compete and debrief."]
+]);
+add("vexiq","Robot Soccer","7–8","Competition",[
+ ["Lesson 2 · Manipulators","Intake design, motor groups, joystick assignment."],
+ ["Lesson 3 · Robot Soccer Competition","Compete and debrief."]
+]);
+add("vexiq","Competition 101 · VIQRC Mix & Match","7–8","Competition",[
+ ["Sessions 1–7 · Your first competition season","Build the Hero Bot 'Huey', drive, strategise, improve, prepare your pit, reflect — a full VIQRC on-ramp.",{time:"7 sessions"}]
+]);
+
+P.forEach((p,i)=>{ p.id = p.la || (p.kit+"-"+p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")); });
+
+// ---------- Derived content ----------
+function codesFor(p){
+  const b = BANDS[p.band]; let c = [...b.core];
+  if(/Engineering|Competition/.test(p.focus) && b.eng) c = c.concat(b.eng);
+  if(/culminating|Competition/.test(p.blurb+p.name) && b.eval) c = c.concat(b.eval);
+  if(p.focus==="Sensors" && b.sys) c = c.concat(b.sys);
+  return [...new Set(c)];
+}
+function whyCode(code,p){
+  if(/P0[12]$|FP01/.test(code) && /follow|design algorithms/.test(AC[code])) return "Students sequence, branch and repeat to make the model behave — the algorithm is visible in the blocks they build.";
+  if(/P04$|P05$|P09$/.test(code)) return "The program students write for "+p.name+" is the implementation evidence.";
+  if(/P01$/.test(code)) return "The lesson opens with a user and a problem; students state criteria before building.";
+  if(/P06$/.test(code)) return "Predict-then-run and the debugging stage give trace evidence.";
+  if(/K01$/.test(code)) return "Students name the hub, motor and sensor and say what each does.";
+  return "Students evaluate the finished solution against the criteria they set.";
+}
+const LEVELS = ["Beginning","Developing","Achieving","Extending"];
+function rubric(p){
+  const lower = p.band==="Prep"||p.band==="1–2";
+  const rows = [
+    ["Build & mechanism", lower?["Needs help to follow steps","Builds with some help","Builds independently from the steps","Builds and improves the design"]:["Build incomplete or unstable","Build complete with support","Build complete, works first time","Improves the mechanism and explains why"]],
+    ["Algorithm & code", lower?["Places blocks randomly","Sequence partly correct","Correct sequence; uses repeat or event","Adds a decision or sensor on their own"]:["Program runs with errors","Program runs with teacher fixes","Program meets the brief; uses control structures","Uses variables/functions or Python; debugs independently"]],
+    ["Testing & debugging", ["Doesn't test","Tests but can't say why it failed","Tests, finds the fault, fixes it","Predicts the fault before running"]],
+    ["Explain & evaluate", lower?["Can't say what the robot does","Names one part and its job","Explains Sense → Decide → Act","Links it to a real-world machine"]:["Can't explain the program","Explains parts of the program","Explains the algorithm and evaluates against criteria","Evaluates impact and proposes improvements"]]
+  ];
+  return rows;
+}
+function evidence(p){
+  const lower = p.band==="Prep"||p.band==="1–2";
+  return lower ? ["Photo of the finished model with the student","Screenshot of their program (teacher takes it)","One sentence in their own words: 'My robot…'"]
+               : ["Screenshot or export of the program","Photo/video of the working model (15 s)","Exit ticket (2 questions, below)","Peer-check: one 'glow' and one 'grow'"];
+}
+function exitTicket(p){
+  return [ "Which part of your robot is the SENSE part, and what does it detect?",
+           p.band==="7–8"?"Trace the program: what happens if the sensor never sees "+(p.focus==="Sensors"?"the colour":"the object")+"?":"What would you change to make it better? Why?" ];
+}
+function runsheet(p){
+  const t = p.time.startsWith("2")?"two 45–60 min lessons":"one 45–60 min lesson";
+  return [
+    ["0–5","Hook. Play the explainer video (2 min). Ask: where have you seen a machine do this?","\"No one is touching it. How does it know?\""],
+    ["5–10","Put the Sense → Decide → Act page on the board. Name the parts. Hand out kits.",""],
+    ["10–30","Build. Pairs follow the step screens on their own device. Circulate; the TIP boxes cover the two steps people get wrong.",""],
+    ["30–42","Code. Stage A (just make it move) → Stage B (add the decision). Test as you go.","\"Which beat is broken — sensing, deciding or acting?\""],
+    ["42–50","Challenge / level-up for fast pairs; fast pairs help slow pairs first.",""],
+    ["50–55","Exit ticket on paper. Collect — this is your evidence.",""],
+    ["55–60","Pack up: models stay built where possible (tray + name).",""]
+  ].map(r=>r).concat([["Length","This project is planned as "+t+".",""]]);
+}
+function prep(p){
+  const kit = p.kit==="vexiq"?"Brains charged · VEXcode IQ on class devices":"Hubs charged · SPIKE App on class devices";
+  return [kit,"One kit per pair; parts checked","Explainer video open in a tab","Exit tickets printed (1 per student)","Rubric open in your markbook"];
+}
+function officialLink(p){
+  if(p.slug) return "https://education.lego.com/en-au/lessons/"+p.slug+"/";
+  if(p.kit==="vexiq") return p.unit.startsWith("Little")?null:"https://education.vex.com/stemlabs/iq";
+  const unit = p.unit.toLowerCase().replace("happy traveller","happy-traveler").replace(/[^a-z0-9]+/g,"-");
+  const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  return "https://education.lego.com/en-au/lessons/"+(p.kit==="prime"?"prime-":"spikeessential-")+unit+"/"+slug+"/";
+}
+
+// ---------- Rendering ----------
+const $ = s=>document.querySelector(s);
+let kit = "essential";
+const f = {year:"",focus:"",status:"",q:""};
+
+function stats(){ $("#st-projects").textContent = P.length; $("#st-codes").textContent = Object.keys(AC).length; }
+
+function renderList(){
+  const list = P.filter(p=>p.kit===kit && (!f.year||p.band===f.year) && (!f.focus||p.focus===f.focus) && (!f.status||p.status===f.status) && (!f.q || (p.name+" "+p.unit+" "+p.blurb+" "+codesFor(p).join(" ")).toLowerCase().includes(f.q.toLowerCase())));
+  const k = KITS[kit];
+  $("#kitnote").textContent = k.name+" · "+k.years+" · "+k.lang;
+  const g = $("#grid"); g.innerHTML = "";
+  const pdWrap = $("#pd");
+  if(k.pd && !f.q && !f.year && !f.focus && !f.status){ pdWrap.style.display=""; pdWrap.innerHTML = '<div class="pdhead"><h2>PD in 5 minutes</h2><span>Short videos for the teacher — watch one before the lesson, not a whole day of in-person PD.</span></div><div class="pdrow">'+k.pd.map((v,i)=>'<div class="pdcard"><div class="pdn">'+(i+1)+'</div><div><b>'+esc(v[0])+'</b><p>'+esc(v[1])+'</p><span>▶ '+esc(v[2])+' · in production</span></div></div>').join("")+'</div>'; }
+  else { pdWrap.style.display="none"; pdWrap.innerHTML=""; }
+  if(!list.length){ g.innerHTML = '<div class="empty">No projects match those filters.</div>'; return; }
+  let unit = null;
+  list.forEach(p=>{
+    if(p.unit!==unit){ unit=p.unit; const u=document.createElement("div"); u.className="unit"; u.innerHTML = '<h2>'+esc(unit)+'</h2><span>Years '+esc(p.band)+' · '+esc(p.focus)+'</span>'; g.appendChild(u); }
+    const b = document.createElement("button"); b.className="card"; b.setAttribute("aria-label","Open "+p.name);
+    b.innerHTML = '<div class="t">'+esc(p.name)+'</div><div class="d">'+esc(p.blurb)+'</div><div class="chips">'+codesFor(p).slice(0,2).map(c=>'<span class="chip n">'+c+'</span>').join("")+'<span class="chip y">'+esc(p.time)+'</span>'+(p.level?'<span class="chip'+(p.level==="Advanced"?" o":"")+'">'+esc(p.level)+'</span>':'')+(p.unplugged?'<span class="chip">Unplugged</span>':'')+'</div><div class="ready'+(p.status==="ready"?"":" soon")+'">'+(p.status==="ready"?"● Ready to run — full pack":"○ Indexed — pack in production")+'</div>';
+    b.addEventListener("click",()=>{ location.hash = p.id; });
+    g.appendChild(b);
+  });
+}
+
+function renderDetail(p){
+  const k = KITS[p.kit]; const codes = codesFor(p); const off = officialLink(p);
+  const d = $("#detail");
+  d.innerHTML = `
+  <div class="wrap">
+    <div class="crumb"><button id="back">← All ${esc(k.name)} projects</button><span class="chip">${esc(p.unit)}</span><span class="chip y">Years ${esc(p.band)}</span><span class="chip o">${esc(p.focus)}</span></div>
+    <div class="phead">
+      <div><h1>${esc(p.name)}</h1><div class="lead">${esc(p.blurb)}</div></div>
+      <div class="facts">
+        <div><b>KIT</b>${esc(k.name)}</div><div><b>TIME</b>${esc(p.time)}</div>
+        <div><b>APP</b>${esc(k.app)}</div><div><b>CODE</b>${esc(k.lang)}</div>
+        <div><b>STATUS</b>${p.status==="ready"?"Ready to run":"Indexed — explainer in production"}</div><div><b>LEVEL</b>${esc(p.level||"—")}${p.unplugged?" · Unplugged":""}</div>
+      </div>
+    </div>
+    <nav class="sub" aria-label="Sections">
+      ${["Explain","Build & code","Curriculum","Assess","Run it","Resources"].map((s,i)=>`<button data-go="s${i}" aria-current="${i===0}">${s}</button>`).join("")}
+    </nav>
+
+    <section class="sec" id="s0"><h2>Before you teach <small>2-MINUTE PD · READ THIS, NOT A MANUAL</small></h2>
+      <div class="three">
+        <div class="panel"><h3 style="font-size:12px;letter-spacing:1.5px;color:var(--teal-d)">THREE THINGS TO KNOW</h3><ul style="margin:8px 0 0 18px;padding:0;font-family:Quicksand,sans-serif;font-weight:600;font-size:13.5px">${beforeKnow(p).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="panel"><h3 style="font-size:12px;letter-spacing:1.5px;color:#B8432A">TWO MISTAKES TO EXPECT</h3><ul style="margin:8px 0 0 18px;padding:0;font-family:Quicksand,sans-serif;font-weight:600;font-size:13.5px">${beforeMistakes(p).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="vid" style="aspect-ratio:auto;min-height:150px">▶ Teacher PD short (2 min)<small>${p.status==="ready"?"Watch before the lesson.":"In production — recorded from real Little Alphas lessons."}</small></div>
+      </div>
+    </section>
+
+    <section class="sec"><h2>Explain it <small>FOR THE TEACHER AND THE BOARD</small></h2>
+      <div class="two">
+        <div class="panel">
+          <div class="sda">
+            <div style="border-color:#3EB1A6"><b>SENSE</b>${sense(p)}</div>
+            <div style="border-color:#F3B13C"><b>DECIDE</b>${decide(p)}</div>
+            <div style="border-color:#EF6A4E"><b>ACT</b>${act(p)}</div>
+          </div>
+          <p class="p" style="margin-top:12px"><strong>The real-world link:</strong> ${esc(realWorld(p))}</p>
+          <p class="p"><strong>The STEM behind it:</strong> ${esc(stem(p))}</p>
+          <p class="p" style="margin:0"><strong>Words to use:</strong> ${esc(vocab(p))}</p>
+        </div>
+        <div class="vid">${p.status==="ready"?"▶ Explainer video (3 min) — press play for the class":"Explainer video in production"}<small>Script → storyboard → animated explainer. Teacher does not need to present this.</small></div>
+      </div>
+    </section>
+
+    <section class="sec" id="s1"><h2>Build &amp; code <small>STEP SCREENS · STAGED PROGRAM</small></h2>
+      <div class="two">
+        <div class="panel">
+          <p class="p"><strong>Build.</strong> ${p.status==="ready"?"Little Alphas step screens (one step per screen, parts call-outs, progress bar) — open from Resources.":"Use the official building instructions in the "+esc(k.app)+" for now. Little Alphas step screens with tips are in production."}</p>
+          <p class="p"><strong>Code, in three stages.</strong> A — make it move (no thinking). B — add the decision (the sensor and an if/else). C — make it talk (light, sound, screen). Students who finish B have met the brief.</p>
+          <div class="callout">Two things that go wrong in this build: cable not clicked into the port, and the sensor mounted too far from what it reads. Both are on the troubleshooting card.</div>
+        </div>
+        <div class="panel"><div class="code">${esc(codeSample(p))}</div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="s2"><h2>Curriculum <small>AUSTRALIAN CURRICULUM v9.0 · DIGITAL TECHNOLOGIES</small></h2>
+      <div class="panel">
+        ${codes.map(c=>`<div class="ac"><code>${c}</code><div><div>${esc(AC[c])}</div><div class="why">Evidence in this project: ${esc(whyCode(c,p))}</div></div></div>`).join("")}
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="copy" data-copy="${esc(codes.map(c=>c+" — "+AC[c]).join("\n"))}">Copy codes for my planner</button><a href="${ACURL}" target="_blank" rel="noopener">Open AC v9.0 Digital Technologies →</a></div>
+      </div>
+    </section>
+
+    <section class="sec" id="s3"><h2>Assess <small>RUBRIC · EVIDENCE · EXIT TICKET</small></h2>
+      <div class="panel" style="overflow-x:auto">
+        <table><thead><tr><th>Criterion</th>${LEVELS.map(l=>`<th>${l}</th>`).join("")}</tr></thead>
+        <tbody>${rubric(p).map(r=>`<tr><td><strong>${esc(r[0])}</strong></td>${r[1].map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+      </div>
+      <div class="two" style="margin-top:14px">
+        <div class="panel"><h3 style="font-size:13px;letter-spacing:1.5px;color:var(--teal-d)">WHAT TO COLLECT</h3><ul style="margin:8px 0 0 18px;padding:0;font-family:Quicksand,sans-serif;font-weight:600">${evidence(p).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>
+        <div class="panel"><h3 style="font-size:13px;letter-spacing:1.5px;color:var(--teal-d)">EXIT TICKET</h3><ol style="margin:8px 0 0 18px;padding:0;font-family:Quicksand,sans-serif;font-weight:600">${exitTicket(p).map(e=>`<li>${esc(e)}</li>`).join("")}</ol><button class="copy" style="margin-top:10px" data-copy="${esc(exitTicket(p).join("\n"))}">Copy exit ticket</button></div>
+      </div>
+    </section>
+
+    <section class="sec" id="s4"><h2>Run it <small>MINUTE BY MINUTE · NO PD NEEDED</small></h2>
+      <div class="two">
+        <div class="panel"><div class="tl">${runsheet(p).map(r=>`<b>${esc(r[0])}</b><div>${esc(r[1])}${r[2]?' <span class="say">'+esc(r[2])+'</span>':''}</div>`).join("")}</div></div>
+        <div>
+          <div class="panel"><h3 style="font-size:13px;letter-spacing:1.5px;color:var(--teal-d)">BEFORE THE LESSON (10 MIN)</h3><ul style="margin:8px 0 0 18px;padding:0;font-family:Quicksand,sans-serif;font-weight:600">${prep(p).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>
+          <div class="callout t" style="margin-top:12px">Stuck during the lesson? Message Little Alphas — on class days we answer within minutes. Photo of the Brain/Hub screen + photo of the code is all we need.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="s5"><h2>Resources</h2>
+      <div class="panel links">
+        ${p.la==="colour-sorter"?'<a href="https://claude.ai/artifact/SzCAX8CpwABaJMwv1TcpEw" target="_blank" rel="noopener">Little Alphas 11-page pack: Colour Sorter (explainer, build template, Blocks, Python, rubric, run sheet, troubleshooting) →</a>':""}
+        ${off?`<a href="${off}" target="_blank" rel="noopener">Official lesson page (${esc(k.name)}) →</a>`:""}
+        <a href="${k.url}" target="_blank" rel="noopener">All ${esc(k.name)} lessons →</a>
+        <a href="${ACURL}" target="_blank" rel="noopener">Australian Curriculum v9.0 — Digital Technologies →</a>
+        ${p.kit==="vexiq"?'<a href="https://pd.vex.com/" target="_blank" rel="noopener">VEX PD+ (free tier) — optional background for the teacher →</a>':'<a href="https://education.lego.com/en-au/" target="_blank" rel="noopener">LEGO Education Australia →</a>'}
+      </div>
+    </section>
+  </div>`;
+  d.querySelector("#back").addEventListener("click",()=>{ location.hash = ""; });
+  d.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ d.querySelectorAll("[data-go]").forEach(x=>x.setAttribute("aria-current","false")); b.setAttribute("aria-current","true"); document.getElementById(b.dataset.go).scrollIntoView({behavior:"smooth",block:"start"}); }));
+  d.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(b.dataset.copy); const t=b.textContent; b.textContent="Copied ✓"; setTimeout(()=>b.textContent=t,1500);}catch(e){ b.textContent="Select & copy the text above"; } }));
+}
+
+function beforeKnow(p){
+  const out = [];
+  if(p.unplugged) out.push("No kit needed — this is an unplugged lesson. Bricks or paper are enough.");
+  else out.push(p.kit==="vexiq"?"Students need the Brain paired/plugged and the right ports: check the Plug Map on the Parts page.":"Students need the hub paired to the app before you start — do it once per device, it remembers.");
+  if(p.focus==="Engineering") out.push("This lesson is about iterating, not finishing: a prototype that fails and gets improved is the goal.");
+  else if(p.focus==="Data") out.push("The learning is in the numbers: make students write a value down before and after each change.");
+  else if(p.focus==="Competition") out.push("Precision comes from degrees and sensors, not from speed — slow and repeatable wins.");
+  else if(p.focus==="Sensors") out.push("A sensor only works at the right distance and light: test it by hand before the program.");
+  else out.push("Sequence first, then a decision, then a loop — build the program in that order, testing after each.");
+  out.push(p.level==="Advanced"?"LEGO rates this Advanced: run it after the unit's earlier lessons, not first.":p.level==="Intermediate"?"Rated Intermediate: plan for more than one lesson if the time says 90+ min.":"Rated Beginner: it works as a first lesson with this kit.");
+  return out;
+}
+function beforeMistakes(p){
+  const m = [];
+  if(p.kit==="vexiq") m.push("Cable not clicked in, or the device added on the wrong port in VEXcode.");
+  else m.push("Motor plugged into a different port letter than the program expects.");
+  if(/Engineering|Competition/.test(p.focus)) m.push("Pairs skip testing and keep adding parts — stop them for a 30-second test every 10 minutes.");
+  else if(p.focus==="Data") m.push("Variables named 'a' and 'b' — insist on names that say what they hold.");
+  else m.push("Students change three things at once and can't tell which one fixed it — one change, then test.");
+  return m;
+}
+// content helpers (templated by focus; "ready" projects carry written copy)
+function sense(p){ return p.focus==="Sensors"?"A sensor turns the world into a value the program can test.":p.focus==="Data"?"Sensors collect numbers over time.":p.focus==="Engineering"?"Students observe how the build behaves under test.":"Buttons, timers or a sensor start the action."; }
+function decide(p){ return p.focus==="Sensors"||p.focus==="Competition"?"An if / else chooses the path.":p.focus==="Data"?"The program compares values to a target.":"A sequence (and a repeat) sets the plan."; }
+function act(p){ return p.kit==="vexiq"?"Motors move, the Touch LED and Brain screen respond.":"Motors move; the hub lights, sounds or displays."; }
+function realWorld(p){ return p.la==="colour-sorter"?"Optical sorters at recycling facilities shine light on each item and flick it onto the right belt — thousands of decisions a minute.":p.focus==="Competition"?"Robotics competitions mirror how engineering teams work: plan, build, test, iterate, present.":p.focus==="Data"?"Fitness trackers, weather stations and smart farms all collect sensor data and act on it.":p.focus==="Engineering"?"Engineers never get it right first time: prototype, test, improve is the whole job.":"Automatic doors, traffic lights and vending machines all run a programmed sequence with a decision in it."; }
+function stem(p){ return p.focus==="Engineering"?"Forces, structures and simple machines (levers, gears, wheels); fair testing; measuring change.":p.focus==="Data"?"Variables as containers for numbers; comparing values; representing data on a display or graph.":p.focus==="Sensors"?"How a sensor turns light, distance or touch into a number; ranges and thresholds; angles for motors.":"Sequencing, repetition and branching; cause and effect; degrees and timing for motors."; }
+function vocab(p){ return (p.band==="Prep"||p.band==="1–2")?"input, output, sequence, repeat, sensor, motor":p.band==="7–8"?"input, output, condition, loop, variable, function, debug, trace":"input, output, algorithm, condition, loop, variable, debug"; }
+function codeSample(p){
+  if(p.kit==="vexiq") return `# VEXcode IQ · Python (Stage B)
+motor_1.set_velocity(100, PERCENT)
+for piece in range(8):
+    if optical_2.color() == Color.YELLOW:
+        motor_1.spin_for(REVERSE, 180, DEGREES)
+    else:
+        motor_1.spin_for(FORWARD, 180, DEGREES)
+    wait(1, SECONDS)`;
+  if(p.kit==="prime") return `# SPIKE Prime · Python (Stage B pattern)
+from hub import port, light_matrix
+import motor, color_sensor, color, runloop
+
+async def main():
+    for i in range(8):
+        if color_sensor.color(port.B) == color.YELLOW:
+            await motor.run_for_degrees(port.A, -180, 500)
+        else:
+            await motor.run_for_degrees(port.A, 180, 500)
+        await runloop.sleep_ms(1000)
+
+runloop.run(main())`;
+  return `SPIKE Essential · Word Blocks (Stage B pattern)
+when program starts
+  repeat 8
+    if  [colour sensor A] is colour [yellow] ? then
+      [motor B] run ↺ for 180 degrees
+    else
+      [motor B] run ↻ for 180 degrees
+    wait 1 seconds`;
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function route(){
+  const id = location.hash.replace(/^#/,"");
+  const p = P.find(x=>x.id===id);
+  const lib = $("#library"), hero = $("#hero"), det = $("#detail");
+  if(p){ kit = p.kit; syncTabs(); renderDetail(p); det.classList.add("on"); lib.style.display="none"; hero.style.display="none"; window.scrollTo(0,0); }
+  else { det.classList.remove("on"); det.innerHTML=""; lib.style.display=""; hero.style.display=""; renderList(); }
+}
+function syncTabs(){ document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", String(t.dataset.kit===kit))); }
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{ kit=t.dataset.kit; syncTabs(); try{localStorage.setItem("la-kit",kit)}catch(e){} if(location.hash){ location.hash=""; } else renderList(); }));
+["year","focus","status"].forEach(k=>$("#f-"+k).addEventListener("change",e=>{ f[k]=e.target.value; renderList(); }));
+$("#f-q").addEventListener("input",e=>{ f.q=e.target.value; renderList(); });
+try{ const s=localStorage.getItem("la-kit"); if(s&&KITS[s]) kit=s; }catch(e){}
+syncTabs(); stats(); route();
+addEventListener("hashchange",route);
+addEventListener("claude:export",e=>e.detail.setRows("#grid",P.map(p=>({Kit:KITS[p.kit].name,Unit:p.unit,Project:p.name,Years:p.band,Focus:p.focus,Time:p.time,"AC v9.0":codesFor(p).join(" "),Status:p.status}))));
+</script>
+</body>
+</html>

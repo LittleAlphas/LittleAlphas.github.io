@@ -1,0 +1,29 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-18T01:35:00Z" },
+  "title": "Little Alphas — VEX IQ Project 1: Colour Sorter",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html":      { "x": 0,    "y": 0,    "w": 1123, "h": 794, "title": "01 Cover" },
+    "Project.dc.html":   { "x": 1203, "y": 0,    "w": 1123, "h": 794, "title": "02 The project" },
+    "Idea.dc.html":      { "x": 2406, "y": 0,    "w": 1123, "h": 794, "title": "03 The main idea" },
+    "Stem.dc.html":      { "x": 3609, "y": 0,    "w": 1123, "h": 794, "title": "04 The STEM behind it" },
+    "Parts.dc.html":     { "x": 0,    "y": 914,  "w": 1123, "h": 794, "title": "05 Meet the parts" },
+    "Build.dc.html":     { "x": 1203, "y": 914,  "w": 1123, "h": 794, "title": "06 Build it — step template" },
+    "Blocks.dc.html":    { "x": 2406, "y": 914,  "w": 1123, "h": 794, "title": "07 Code it — Blocks" },
+    "Python.dc.html":    { "x": 3609, "y": 914,  "w": 1123, "h": 794, "title": "08 Code it — Python" },
+    "LevelUp.dc.html":   { "x": 0,    "y": 1828, "w": 1123, "h": 794, "title": "09 Level up & check" },
+    "RunSheet.dc.html":  { "x": 1203, "y": 1828, "w": 1123, "h": 794, "title": "10 Teacher run sheet" },
+    "Trouble.dc.html":   { "x": 2406, "y": 1828, "w": 1123, "h": 794, "title": "11 Troubleshooting card" }
+  },
+  "order": [
+    "Main.dc.html", "Project.dc.html", "Idea.dc.html", "Stem.dc.html",
+    "Parts.dc.html", "Build.dc.html", "Blocks.dc.html", "Python.dc.html",
+    "LevelUp.dc.html", "RunSheet.dc.html", "Trouble.dc.html"
+  ],
+  "notes": {
+    "t1": { "kind": "title1", "x": 0, "y": -300, "text": "VEX IQ · Project 1 — Colour Sorter · Little Alphas lesson-pack test", "maxW": 4732 }
+  },
+  "designSystems": []
+}
