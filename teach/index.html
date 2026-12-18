@@ -177,6 +177,28 @@ th{font-size:10.5px;letter-spacing:1.5px;color:var(--mute);border-top:none}
 .cv-p .k{color:#C678DD}.cv-p .f{color:#61AFEF}.cv-p .m{color:#7F8C9A}
 .cv-foot{padding:10px 12px;font-family:Quicksand,sans-serif;font-weight:600;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
 @media (max-width:820px){.cv-body,.cv-head{grid-template-columns:1fr}}
+.qz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.stars{font-size:22px;color:var(--yellow);letter-spacing:2px}
+.qz-n{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--mute)}
+.qz-q{font-family:Quicksand,sans-serif;font-weight:700;font-size:17px;margin-bottom:12px}
+.qz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.qz-opts{grid-template-columns:1fr}}
+.qz-o{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:700;font-size:14px;color:var(--ink);min-height:48px}
+.qz-o:hover{border-color:var(--teal)}
+.qz-o.right{border-color:var(--teal);background:var(--teal-l)}.qz-o.wrong{border-color:var(--orange);background:var(--orange-l)}
+.qz-fb{margin-top:12px;font-family:Quicksand,sans-serif;font-weight:600;font-size:14px}
+.qz-fb .good{border-left:6px solid var(--teal);background:var(--teal-l);padding:10px 14px;border-radius:0 10px 10px 0}
+.qz-fb .bad{border-left:6px solid var(--orange);background:var(--orange-l);padding:10px 14px;border-radius:0 10px 10px 0}
+.qz-done{text-align:center;padding:16px;font-family:Quicksand,sans-serif;font-weight:700;font-size:16px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.qz-done b{font-family:Anton,sans-serif;font-weight:400;font-size:44px;color:var(--orange)}.qz-done.ok b{color:var(--teal-d)}
+.star{color:#8A5A00;background:var(--yellow-l);border-radius:5px;padding:2px 6px;font-weight:800}
+.pulse{animation:pulse 1.6s ease-out 1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(243,177,60,.9)}100%{box-shadow:0 0 0 18px rgba(243,177,60,0)}}
+.sub .play{background:var(--yellow);border-color:var(--yellow);color:#1E2430}
+.stepbar{position:sticky;bottom:0;background:var(--card);border-top:2px solid var(--line);margin-top:18px;padding:10px 16px;display:flex;align-items:center;gap:14px;z-index:3}
+.stepbar .dots{display:flex;gap:6px}.stepbar .dots span{width:14px;height:14px;border-radius:50%;background:var(--line);cursor:pointer}
+.stepbar .dots span.done{background:var(--teal)}.stepbar .dots span.now{background:var(--yellow);box-shadow:0 0 0 3px var(--yellow-l)}
+.stepname{font-weight:800;font-size:12px;letter-spacing:1px;color:var(--mute);margin-right:auto}
 .foot{padding:40px 16px 30px;color:var(--mute);font-size:12px;text-align:center;font-family:Quicksand,sans-serif;font-weight:600}
 </style>
 <section class="detail" id="detail" aria-live="polite"></section>
@@ -471,7 +493,7 @@ function renderList(){
   list.forEach(p=>{
     if(p.unit!==unit){ unit=p.unit; const u=document.createElement("div"); u.className="unit"; u.innerHTML = '<h2>'+esc(unit)+'</h2><span>Years '+esc(p.band)+' · '+esc(p.focus)+'</span>'; g.appendChild(u); }
     const b = document.createElement("button"); b.className="card"; b.setAttribute("aria-label","Open "+p.name);
-    b.innerHTML = photoHTML(p,"card")+'<div class="t">'+esc(p.name)+'</div><div class="d">'+esc(p.blurb)+'</div><div class="chips">'+codesFor(p).slice(0,2).map(c=>'<span class="chip n">'+c+'</span>').join("")+'<span class="chip y">'+esc(p.time)+'</span>'+(p.level?'<span class="chip'+(p.level==="Advanced"?" o":"")+'">'+esc(p.level)+'</span>':'')+(p.unplugged?'<span class="chip">Unplugged</span>':'')+'</div>'+hwHTML(p,false)+'<div class="ready'+(p.status==="ready"?"":" soon")+'">'+(p.status==="ready"?"● Ready to run — full pack":"○ Indexed — pack in production")+'</div>';
+    b.innerHTML = photoHTML(p,"card")+'<div class="t">'+esc(p.name)+'</div><div class="d">'+esc(p.blurb)+'</div><div class="chips">'+codesFor(p).slice(0,2).map(c=>'<span class="chip n">'+c+'</span>').join("")+'<span class="chip y">'+esc(p.time)+'</span>'+(p.level?'<span class="chip'+(p.level==="Advanced"?" o":"")+'">'+esc(p.level)+'</span>':'')+(p.unplugged?'<span class="chip">Unplugged</span>':'')+'</div>'+hwHTML(p,false)+'<div class="ready'+(p.status==="ready"?"":" soon")+'">'+(p.status==="ready"?"● Ready to run — full pack":"○ Indexed — pack in production")+(quizPassed(p)?' <span class="star" title="You passed the check">★ checked</span>':'')+'</div>';
     b.addEventListener("click",()=>{ location.hash = p.id; });
     g.appendChild(b);
   });
@@ -492,8 +514,8 @@ function renderDetail(p){
         <div style="grid-column:1/-1"><b>HARDWARE REQUIRED</b>${hwHTML(p,true)}<div style="font-size:10.5px;color:var(--mute);margin-top:4px">${p.status==="ready"?"":"Inferred from the lesson brief — confirm against the model in the app."}</div></div>
       </div>
     </div>
-    <nav class="sub" aria-label="Sections">
-      ${["Explain","Build & code","Curriculum","Assess","Run it","Resources"].map((s,i)=>`<button data-go="s${i}" aria-current="${i===0}">${s}</button>`).join("")}
+    <nav class="sub" aria-label="Sections"><button id="playmode" class="play" aria-pressed="false">▶ Step through</button>
+      ${[["s0","Explain"],["quiz","Check yourself"],["s1","Build & code"],["s2","Curriculum"],["s3","Assess"],["s4","Run it"],["s5","Resources"]].map((s,i)=>`<button data-go="${s[0]}" aria-current="${i===0}">${s[1]}</button>`).join("")}
     </nav>
 
     <section class="sec" id="s0"><h2>Before you teach <small>2-MINUTE PD · READ THIS, NOT A MANUAL</small></h2>
@@ -519,6 +541,8 @@ function renderDetail(p){
         <div class="vid">${p.status==="ready"?"▶ Explainer video (3 min) — press play for the class":"Explainer video in production"}<small>Script → storyboard → animated explainer. Teacher does not need to present this.</small></div>
       </div>
     </section>
+
+    ${quizHTML(p)}
 
     <section class="sec" id="s1"><h2>Build &amp; code <small>STEP SCREENS · STAGED PROGRAM</small></h2>
       <div class="two">
@@ -573,6 +597,15 @@ function renderDetail(p){
     </section>
   </div>`;
   d.querySelector("#back").addEventListener("click",()=>{ location.hash = ""; });
+  mountQuiz(p);
+  const secs=[...d.querySelectorAll("section.sec")]; let step=0, playing=false;
+  const pm=d.querySelector("#playmode");
+  const bar=document.createElement("div"); bar.className="stepbar"; bar.innerHTML='<button class="copy" id="st-prev">← Back</button><div class="dots">'+secs.map((x,i)=>'<span data-i="'+i+'"></span>').join("")+'</div><div class="stepname" id="st-name"></div><button class="copy" id="st-next">Next →</button>'; bar.style.display="none"; d.querySelector(".wrap").appendChild(bar);
+  function showStep(){ secs.forEach((x,i)=>{ x.style.display = (!playing||i===step)?"":"none"; }); bar.querySelectorAll(".dots span").forEach((sp,i)=>sp.className=i<step?"done":i===step?"now":""); $("#st-name").textContent=(step+1)+" / "+secs.length+" · "+secs[step].querySelector("h2").firstChild.textContent.trim(); $("#st-prev").disabled=step===0; $("#st-next").textContent= step===secs.length-1?"Finish ✓":"Next →"; if(playing) secs[step].scrollIntoView({behavior:"smooth",block:"start"}); }
+  pm.addEventListener("click",()=>{ playing=!playing; pm.setAttribute("aria-pressed",String(playing)); pm.textContent= playing?"▦ Show all":"▶ Step through"; bar.style.display=playing?"":"none"; d.querySelectorAll("[data-go]").forEach(b=>b.style.display=playing?"none":""); step=0; showStep(); });
+  $("#st-prev").addEventListener("click",()=>{ if(step>0){step--;showStep();} });
+  $("#st-next").addEventListener("click",()=>{ if(step<secs.length-1){step++;showStep();} else { playing=false; pm.click(); pm.click(); pm.click(); } });
+  bar.querySelectorAll(".dots span").forEach(sp=>sp.addEventListener("click",()=>{ step=+sp.dataset.i; showStep(); }));
   d.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ d.querySelectorAll("[data-go]").forEach(x=>x.setAttribute("aria-current","false")); b.setAttribute("aria-current","true"); document.getElementById(b.dataset.go).scrollIntoView({behavior:"smooth",block:"start"}); }));
   d.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(b.dataset.copy); const t=b.textContent; b.textContent="Copied ✓"; setTimeout(()=>b.textContent=t,1500);}catch(e){ b.textContent="Select & copy the text above"; } }));
 }
@@ -691,6 +724,74 @@ const HW_VEX_UNIT = {"Cube Collector":["brain","motor4","controller"],"Treasure 
 function hwFor(p){ return HW[p.name] || HW_VEX_UNIT[p.unit] || (p.kit==="vexiq"?["brain","motor2"]:["hub","motor"]); }
 function hwHTML(p,big){
   return '<div class="hw'+(big?" big":"")+'" aria-label="Hardware required">'+hwFor(p).map(k=>{const i=HW_ICON[k]; return '<span class="hwi" title="'+esc(i[0])+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i[1]+'</svg>'+(big?'<b>'+esc(i[0])+'</b>':'')+'</span>';}).join("")+'</div>';
+}
+
+
+// ---------- Check yourself: 3 questions per project; wrong → back to the explainer ----------
+function quizFor(p){
+  const hw = hwFor(p); const sensorNames={colour:"Colour sensor",distance:"Distance sensor",force:"Force sensor",optical:"Optical sensor",bumper:"Bumper switch",gyro:"Hub motion sensor",touchled:"Touch LED"};
+  const sensors = hw.filter(h=>sensorNames[h]); const q=[];
+  const motors = hw.find(h=>/^motor/.test(h)); const nMot = {motor:"1",motor2:"2",motor3:"3",motor4:"4"}[motors];
+  // Q1 — hardware
+  if(sensors.length){
+    const right = sensorNames[sensors[0]];
+    const pool = Object.values(sensorNames).filter(x=>x!==right).slice(0,3);
+    q.push({q:"Which sensor does "+p.name+" rely on?",opts:shuffle([right,...pool]),a:right,why:right+" is the input this model reads — it turns something physical into a value the program can test (the SENSE beat).",back:"video"});
+  } else if(nMot){
+    q.push({q:"How many motors does the "+p.name+" model use?",opts:shuffle([nMot, String((+nMot%4)+1), String(((+nMot+1)%4)+1), "None — it's unplugged"]),a:nMot,why:"Check the Hardware Required strip at the top: "+nMot+" motor"+(nMot==="1"?"":"s")+". Each needs its own port letter in the program.",back:"hw"});
+  } else {
+    q.push({q:"What does "+p.name+" need from the kit?",opts:shuffle(["Bricks only — no hub or app","Hub + 2 motors","Hub + colour sensor","A tablet with VEXcode"]),a:"Bricks only — no hub or app",why:"This is an unplugged lesson: pseudocode or prototyping with bricks. No devices to charge.",back:"hw"});
+  }
+  // Q2 — the idea
+  const F={
+    Coding:{q:"Students need the robot to do the same action 8 times. Which block is the right tool?",opts:["repeat 8","if … then","wait 8 seconds","when program starts"],a:"repeat 8",why:"A repeat (loop) runs the blocks inside it again and again. 'if' is a decision, 'wait' is a pause, 'when started' only begins the program."},
+    Sensors:{q:"What does a colour (or optical) sensor actually give the program?",opts:["A value it can compare, e.g. 'yellow' or a hue number","A photo of the object","A sound","The distance to the object"],a:"A value it can compare, e.g. 'yellow' or a hue number",why:"Sensors turn the world into numbers. The program then compares that value in an if/else — that's the DECIDE beat."},
+    Engineering:{q:"A pair changes the leg length AND the motor speed, and the robot gets faster. What have they learned?",opts:["Nothing certain — two things changed at once","That longer legs are faster","That speed is what matters","That the test was fair"],a:"Nothing certain — two things changed at once",why:"Fair test: change one variable, keep everything else the same. Otherwise you can't say which change did it."},
+    Data:{q:"In this project, what is a variable?",opts:["A named box that holds a value the program can change","A block that repeats","The motor's speed setting","A type of sensor"],a:"A named box that holds a value the program can change",why:"Variables hold data — a count of sit-ups, a wind speed. Insist on names that say what they hold."},
+    Competition:{q:"Why program a turn in degrees rather than seconds?",opts:["Degrees give the same turn every run; seconds change with battery level","Seconds are more precise","Degrees are faster","It makes no difference"],a:"Degrees give the same turn every run; seconds change with battery level",why:"Motors count degrees exactly; time-based moves drift as the battery drains. Repeatability wins competitions."}
+  }[p.focus]||null;
+  if(F){ q.push({q:F.q,opts:shuffle(F.opts.slice()),a:F.a,why:F.why,back:"video"}); }
+  // Q3 — assessment
+  const codes = codesFor(p); const impl = codes.find(c=>/P04$|P05$|P09$/.test(c));
+  if(impl){
+    const pool = Object.keys(AC).filter(c=>c!==impl && !codes.includes(c)).slice(0,3);
+    q.push({q:"A student shows you their working program. Which AC v9.0 code is that evidence for?",opts:shuffle([impl,...pool]),a:impl,why:impl+": "+AC[impl]+". The program itself is the implementation evidence — screenshot it.",back:"curriculum"});
+  } else {
+    q.push({q:"Which rubric level is the year-level expectation?",opts:shuffle(["Achieving","Beginning","Developing","Extending"]),a:"Achieving",why:"Achieving = what a student at this year level should be able to do. Extending is above it; Beginning and Developing are working towards it.",back:"assess"});
+  }
+  return q;
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function quizKey(p){ return "la-quiz-"+p.id; }
+function quizPassed(p){ try{ return localStorage.getItem(quizKey(p))==="3"; }catch(e){ return false; } }
+function quizHTML(p){
+  return `<section class="sec" id="quiz"><h2>Check yourself <small>3 QUESTIONS · WRONG ANSWERS SEND YOU BACK TO THE VIDEO</small></h2>
+    <div class="panel qz" id="qz"><div class="qz-top"><div class="stars" id="qz-stars">☆ ☆ ☆</div><div class="qz-n" id="qz-n">Question 1 of 3</div></div><div id="qz-body"></div></div></section>`;
+}
+function mountQuiz(p){
+  const qs = quizFor(p); let i=0, stars=0; const body=$("#qz-body"), st=$("#qz-stars"), n=$("#qz-n");
+  const targets={video:".vid",hw:".hw.big",curriculum:"#s2",assess:"#s3"};
+  function show(){
+    if(i>=qs.length){ 
+      const pass = stars===qs.length; try{ localStorage.setItem(quizKey(p), String(stars)); }catch(e){}
+      body.innerHTML = `<div class="qz-done ${pass?"ok":""}"><b>${stars} / ${qs.length}</b>${pass?"You're ready to teach this one. The card now shows a star.":"Watch the explainer once more, then try again — it takes two minutes."}<div><button class="copy" id="qz-again">Try again</button>${pass?"":'<button class="copy" style="background:var(--navy);color:#fff;margin-left:8px" id="qz-back">Back to the explainer</button>'}</div></div>`;
+      $("#qz-again").addEventListener("click",()=>{ i=0; stars=0; st.textContent="☆ ☆ ☆"; show(); });
+      const bb=$("#qz-back"); if(bb) bb.addEventListener("click",()=>goBack("video"));
+      return;
+    }
+    const Q=qs[i]; n.textContent="Question "+(i+1)+" of "+qs.length;
+    body.innerHTML = `<div class="qz-q">${esc(Q.q)}</div><div class="qz-opts">${Q.opts.map(o=>`<button class="qz-o" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="qz-fb" id="qz-fb"></div>`;
+    body.querySelectorAll(".qz-o").forEach(b=>b.addEventListener("click",()=>{
+      const right = b.dataset.o===Q.a; body.querySelectorAll(".qz-o").forEach(x=>{ x.disabled=true; if(x.dataset.o===Q.a) x.classList.add("right"); });
+      if(!right) b.classList.add("wrong"); else stars++;
+      st.textContent = "★ ".repeat(stars)+"☆ ".repeat(qs.length-stars);
+      $("#qz-fb").innerHTML = `<div class="${right?"good":"bad"}"><b>${right?"That's it.":"Not quite."}</b> ${esc(Q.why)}</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${right?"":`<button class="copy" style="background:var(--navy);color:#fff" id="qz-back">↩ Back to the ${Q.back==="video"?"explainer video":Q.back==="hw"?"hardware strip":Q.back==="curriculum"?"curriculum codes":"rubric"}</button>`}<button class="copy" id="qz-next">${right?"Next →":"I've re-read it — next →"}</button></div>`;
+      $("#qz-next").addEventListener("click",()=>{ i++; show(); });
+      const bb=$("#qz-back"); if(bb) bb.addEventListener("click",()=>goBack(Q.back));
+    }));
+  }
+  function goBack(kind){ const el=document.querySelector(targets[kind]||".vid"); if(!el) return; el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
+  show();
 }
 
 const THEME={Coding:["#3EB1A6","M8 12l4-4 4 4-4 4z"],Engineering:["#EF6A4E","M6 18L18 6M6 6h5v5M18 18h-5v-5"],Sensors:["#F3B13C","M12 4a8 8 0 0 1 8 8M12 8a4 4 0 0 1 4 4M12 12h.01"],Data:["#223A5E","M5 19V9M10 19V5M15 19v-8M20 19v-4"],Competition:["#8E44AD","M6 4h12v3a6 6 0 0 1-12 0zM9 20h6M12 13v7"]};
