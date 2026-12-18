@@ -19,8 +19,8 @@ run sheet. Roboriseit (a commercial competitor) is a paid, token-based desktop a
 curriculum layer. This hub is the Australian layer on top of the kits schools already own.
 
 ## Status (Dec 2026)
-- `index.html` — working prototype, single file, no build step. 94 projects:
-  - SPIKE Essential: 25 lessons / 5 units (from LEGO's published lists)
+- `index.html` — working prototype, single file, no build step. 105 projects:
+  - SPIKE Essential: **37 lessons / 5 units, verified against education.lego.com/en-au** incl. durations and levels
   - SPIKE Prime: **40 lessons / 6 units, verified against education.lego.com/en-au** incl. durations, levels, official links
   - VEX IQ: 28 STEM Lab lessons / 8 units + Little Alphas original "Colour Sorter"
 - Only *Colour Sorter* is "Ready to run" (full pack in `packs/colour-sorter/`). Everything else is "Indexed":
@@ -45,7 +45,7 @@ curriculum layer. This hub is the Australian layer on top of the kits schools al
 2. Move project data to per-project files; wire the CMS.
 3. Flip Benowa Prep (SPIKE Essential) and Year 1 projects to "Ready to run" from Term 4 '26 recordings.
 4. Produce the six "PD in 5 minutes" Prime shorts.
-5. Verify the SPIKE Essential lesson list against the SPIKE app (Prime is done).
+5. Verify the VEX IQ unit list against education.vex.com (SPIKE Essential and Prime are done).
 
 ## Curriculum mapping rule
 Codes are assigned by year band + focus (see `BANDS` in `index.html`): core algorithm/implementation codes for

@@ -196,7 +196,7 @@ const BANDS = {
 
 // ---------- Kits ----------
 const KITS = {
-  essential:{name:"LEGO® SPIKE™ Essential", years:"Prep – Year 4 (Years 5–6 with extension)", app:"LEGO Education SPIKE™ App → Essential", lang:"Icon Blocks → Word Blocks", note:"Lower-primary units are built for Years 1–2 (we run them from Prep); upper-primary units for Years 3–4.", url:"https://education.lego.com/en-au/lessons/?products=SPIKE%E2%84%A2+Essential"},
+  essential:{name:"LEGO® SPIKE™ Essential", years:"Prep – Year 4 (Years 5–6 with extension)", app:"LEGO Education SPIKE™ App → Essential", lang:"Icon Blocks → Word Blocks", note:"All 37 official lessons across 5 units, verified against LEGO Education Australia. Lower-primary units are built for Years 1–2 (Little Alphas runs them from Prep); upper-primary units for Years 3–5.", url:"https://education.lego.com/en-au/lessons/?products=SPIKE%E2%84%A2+Essential"},
   prime:{name:"LEGO® SPIKE™ Prime", years:"Years 5 – 8", app:"LEGO Education SPIKE™ App → Prime", lang:"Word Blocks → Python", note:"All 40 official lessons across 6 units, verified against LEGO Education Australia. LEGO's own pages still cite Australian Curriculum v8.4 codes — this hub maps each lesson to v9.0.", url:"https://education.lego.com/en-au/lessons/?products=SPIKE%E2%84%A2+Prime",
     pd:[["Hub, app & first connection","Turn on, pair by Bluetooth, download a program, the three buttons. The one thing that goes wrong is pairing — this covers it.","3 min"],
         ["Motors: degrees, speed, position","Why 'run for 180°' beats 'run for 1 second', what 'go to position 0' fixes, and reading motor port letters.","3 min"],
@@ -212,42 +212,54 @@ const KITS = {
 const P = [];
 function add(kit, unit, band, focus, items){ items.forEach(([name, blurb, extra])=>P.push(Object.assign({kit,unit,band,focus,name,blurb,status:"soon",time:"45 min"},extra||{}))); }
 
-// SPIKE Essential
+// SPIKE Essential — lesson lists, descriptions and durations verified against education.lego.com/en-au (Dec 2026). 37 lessons / 5 units.
+const GA="spikeessential-great-adventures", AP="spikeessential-amazing-amusement-park", HT="spikeessential-happy-traveler", CC="spikeessential-crazy-carnival-games", QC="spikeessential-quirky-creations";
 add("essential","Great Adventures","1–2","Coding",[
- ["Boat Trip","Program a motor to take Daniel and Maria on a river adventure — the first sequence of commands.",{time:"30–45 min"}],
- ["Cave Car","Code a car to drive into a dark cave and light the way — sequencing with a light output."],
- ["Arctic Ride","Make a snow vehicle move, stop and signal — events and sequence."],
- ["Animal Alarm","Build an alarm that reacts when an animal is near — the colour sensor as an input."],
- ["Underwater Quest","Dive a submarine to collect samples — loops and sensor-triggered events."],
- ["Treehouse Camp","Design a treehouse lift and control it — the unit's culminating project."]
+ ["Boat Trip","Help Maria and Sofie get their boat into the water — the first sequence of commands.",{time:"30–45 min",level:"Beginner",slug:GA}],
+ ["Arctic Ride","Help Leo use his snowmobile to reach the polar bears.",{time:"30–45 min",level:"Beginner",slug:GA}],
+ ["Cave Car","Help Daniel explore a dark cave and find what lives there — a light output.",{time:"30–45 min",level:"Beginner",slug:GA}],
+ ["Animal Alarm","Help Leo's alarm wake him when animals pass his campsite — the colour sensor as an input.",{time:"30–45 min",level:"Beginner",slug:GA}],
+ ["Underwater Quest","Help Maria move her submarine in and out of the water.",{time:"30–45 min",level:"Beginner",slug:GA}],
+ ["Tree House Camp","Help Sofie open her tree-house roof to see the moon.",{time:"30–45 min",level:"Beginner",slug:GA}],
+ ["The Great Desert Adventure","Help the team reach the pyramids — the unit's culminating project.",{time:"45–90 min",level:"Beginner",slug:GA}]
 ]);
 add("essential","Amazing Amusement Park","1–2","Engineering",[
- ["The Fast Lane","Build a ride car and test how design changes speed — define a problem, test a prototype."],
- ["Classic Carousel","Engineer a carousel that spins safely — structure, motion and fair testing."],
- ["The Perfect Swing","Tune a swing ride for a nervous rider — iterate on a prototype to meet a user's needs."],
- ["Snack Stand","Design a snack dispenser for the park — the unit's culminating design project."]
+ ["The Fast Lane","Help Leo get into the park quickly — define a problem, test a prototype.",{time:"30–45 min",level:"Beginner",slug:AP}],
+ ["Classic Carousel","Build a new spinning ride for Sofie.",{time:"30–45 min",level:"Beginner",slug:AP}],
+ ["The Perfect Swing","Decide whether a swing suits Maria, who wants a slower ride — iterate to meet a user's needs.",{time:"30–45 min",level:"Beginner",slug:AP}],
+ ["Snack Stand","Help Daniel replace the snack he dropped.",{time:"30–45 min",level:"Beginner",slug:AP}],
+ ["Twirling Teacups","Sofie and Leo try a new spinning ride.",{time:"30–45 min",level:"Beginner",slug:AP}],
+ ["The Spinning Big Wheel","Help the team ride the big wheel together.",{time:"30–45 min",level:"Beginner",slug:AP}],
+ ["The Most Amazing Amusement Park","Design and build your own ride — the unit's culminating project.",{time:"45–90 min",level:"Beginner",slug:AP}],
+ ["Remix the Ride","Unplugged/hybrid: finish an unfinished ride so it's ready for the park.",{time:"30–45 min",level:"Beginner",slug:AP,unplugged:true}]
 ]);
 add("essential","Happy Traveller","3–4","Coding",[
- ["River Ferry","Program a ferry to cross and return on command — sequence and timing."],
- ["Big Bus","Make a bus stop at the right places — loops and the colour sensor."],
- ["Taxi! Taxi!","Code a taxi to respond to a 'hail' — events and conditions."],
- ["Hovering Helicopter","Build a rescue helicopter with a winch — motor control and user input."],
- ["Swamp Boat","Design and program a boat for a shallow swamp — the unit's culminating project."]
+ ["River Ferry","Program a river ferry so Daniel can reach Spike Tower — sequence and timing.",{time:"30–45 min",level:"Beginner",slug:HT}],
+ ["Taxi! Taxi!","Hail a taxi to get Leo to the art museum — events and conditions.",{time:"30–45 min",level:"Beginner",slug:HT}],
+ ["Hovering Helicopter","Program a helicopter to get Maria to Spike Mountain for a hike.",{time:"30–45 min",level:"Beginner",slug:HT}],
+ ["Swamp Boat","Investigate whether crocodiles are nearby after Sofie finds crocodile eggs.",{time:"30–45 min",level:"Beginner",slug:HT}],
+ ["Cable Car","Help Leo overcome his nerves about crossing Spike Lake.",{time:"30–45 min",level:"Beginner",slug:HT}],
+ ["Big Bus","Get Daniel to the sports stadium for the big game — loops and the colour sensor.",{time:"30–45 min",level:"Beginner",slug:HT}],
+ ["Get Around Town","Help the team reach Spike Castle — the unit's culminating project.",{time:"45–90 min",level:"Beginner",slug:HT}]
 ]);
 add("essential","Crazy Carnival Games","3–4","Engineering",[
- ["Bowling Fun","Engineer a ball launcher and measure results — force, fair tests and data."],
- ["A-Maze-Ing","Build a tilting maze game — gears, linkages and precise motor moves."],
- ["High Stick Hockey","Design a flicking hockey stick — levers and timing."],
- ["Mini Mini-Golf","Create a mini-golf obstacle with a moving part — design criteria and iteration."],
- ["Junior Pinball","Build a pinball flipper game — the unit's culminating project."]
+ ["Mini Mini-Golf","Test your skills on Sofie's mini-golf game.",{time:"30–45 min",level:"Beginner",slug:CC}],
+ ["Bowling Fun","Play Daniel's ten-pin bowling game and try to get a strike — force and fair tests.",{time:"30–45 min",level:"Beginner",slug:CC}],
+ ["High Stick Hockey","Score as many goals as you can in Maria's hockey simulator.",{time:"30–45 min",level:"Beginner",slug:CC}],
+ ["A-Maze-Ing","Try to beat Leo's record for completing the maze.",{time:"30–45 min",level:"Beginner",slug:CC}],
+ ["Avoid the Edge","Use different bats to make the ball stop at a target.",{time:"30–45 min",level:"Beginner",slug:CC}],
+ ["Junior Pinball","Try Sofie's pinball game and upgrade it to be less predictable.",{time:"30–45 min",level:"Beginner",slug:CC}],
+ ["Creative Carnival Games","Design a new game for a school carnival — the unit's culminating project.",{time:"45–90 min",level:"Beginner",slug:CC}]
 ]);
 add("essential","Quirky Creations","3–4","Sensors",[
- ["Big Little Helper","Invent a helper machine for a daily chore — define a user need, prototype, test."],
- ["Literary Randomizer","Build a story-prompt spinner — randomness and events in code."],
- ["Good Morning Machine","Create a wake-up contraption — a chain of inputs and outputs."],
- ["High-Tech Playground","Design playground equipment that reacts to a sensor — inputs and conditions."],
- ["Winning Goal","Build a goal that celebrates when a ball passes the sensor — colour sensor + sound."],
- ["Trash Monster Machine","Make a machine that 'eats' and sorts rubbish — the unit's culminating project.",{time:"2 × 45 min"}]
+ ["Good Morning Machine","Help Leo build something to greet his friends — a chain of inputs and outputs.",{time:"30–45 min",level:"Beginner",slug:QC}],
+ ["Big Little Helper","Find a way for Daniel to get his overflowing locker's contents home.",{time:"30–45 min",level:"Beginner",slug:QC}],
+ ["High-Tech Playground","Design a new playground for Maria's friends — inputs and conditions.",{time:"30–45 min",level:"Beginner",slug:QC}],
+ ["Rubbish Monster Machine","Create a new way for Sofie's friends to throw out their rubbish.",{time:"30–45 min",level:"Beginner",slug:QC}],
+ ["Winning Goal","Make Maria's football match more like a computer game — colour sensor + sound.",{time:"30–45 min",level:"Beginner",slug:QC}],
+ ["Literary Randomiser","Make choosing a book more exciting for Daniel — randomness in code.",{time:"30–45 min",level:"Beginner",slug:QC}],
+ ["Your School Creation","Invent something for the team's classroom — the unit's culminating project.",{time:"45–90 min",level:"Beginner",slug:QC}],
+ ["Loads of Laundry","Build something to help Leo pick up his laundry.",{time:"30–45 min",level:"Beginner",slug:QC}]
 ]);
 
 // SPIKE Prime — lesson list, descriptions, durations and levels verified against education.lego.com/en-au (Dec 2026).
