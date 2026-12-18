@@ -231,15 +231,16 @@ th{font-size:10.5px;letter-spacing:1.5px;color:var(--mute);border-top:none}
 <button id="askbtn" class="askbtn" aria-expanded="false">? Ask</button>
 <aside id="ask" class="ask" hidden>
   <div class="ask-h"><b>Ask — VEX IQ help</b><button id="askclose" aria-label="Close">✕</button></div>
-  <input id="askq" type="search" placeholder="Type your question… e.g. brain won't connect" aria-label="Search help">
+  <input id="askq" type="search" placeholder="Type your question… e.g. won't connect" aria-label="Search help">
   <div id="askres" class="ask-res"></div>
-  <div class="ask-f">Not answered? <a href="mailto:robotics@littlealphas.com.au?subject=Teacher%20Hub%20question">Message Little Alphas</a> (robotics@littlealphas.com.au) · <a id="ask-forum" href="https://www.vexforum.com/c/vex-iq/" target="_blank" rel="noopener">VEX Forum</a> · <a href="https://kb.vex.com/hc/en-us/categories/360002324792-IQ" target="_blank" rel="noopener">VEX Knowledge Base</a></div>
+  <div class="ask-f">Not answered? <a href="mailto:robotics@littlealphas.com.au?subject=Teacher%20Hub%20question">Message Little Alphas</a> (robotics@littlealphas.com.au) · <span class="vend"></span></div>
 </aside>
 
 <footer class="foot">Little Alphas Robotics Club · Gold Coast · Prototype v0.1 · Content for projects marked "Indexed" is in production; "Ready to run" projects are complete. LEGO®, SPIKE™ and VEX® are trademarks of their owners; this hub is an independent teacher resource.</footer>
 
 <script src="units.js"></script>
 <script src="vexiq-help.js"></script>
+<script src="spike-help.js"></script>
 <script>
 // ---------- Australian Curriculum v9.0 — Digital Technologies ----------
 const AC = {
@@ -441,7 +442,7 @@ add("vexiq","Robot Soccer","7–8","Competition",[
  ["Lesson 2 · Manipulators","Intake design, motor groups, joystick assignment."],
  ["Lesson 3 · Robot Soccer Competition","Compete and debrief."]
 ]);
-add("vexiq","Competition 101 · VIQRC Mix & Match","7–8","Competition",[
+add("vexiq","Competition 101 · VIQRC Level Up","7–8","Competition",[
  ["Sessions 1–7 · Your first competition season","Build the Hero Bot 'Huey', drive, strategise, improve, prepare your pit, reflect — a full VIQRC on-ramp.",{time:"7 sessions"}]
 ]);
 
@@ -520,9 +521,9 @@ function renderList(){
   $("#kitnote").textContent = k.name+" · "+k.years+" · "+k.lang;
   const g = $("#grid"); g.innerHTML = "";
   const pdWrap = $("#pd");
-  const vexEntry = (kit==="vexiq" && !f.q && !f.year && !f.focus && !f.status) ? '<div class="vexstart"><a class="big" href="#vex-start"><b>Start here — 3 hours, no experience needed</b><span>Six 30-minute modules with checks: unbox → connect → build → code → sensors → run a lesson. Every step links to VEX&#39;s official page.</span></a><a class="big" href="#vex-before" style="background:var(--teal-d)"><b>30 minutes before class</b><span>The pre-lesson routine: hardware, software, the project page, the run sheet, the reset, Ask.</span></a></div>' : "";
-  if(vexEntry){ pdWrap.style.display=""; pdWrap.innerHTML = vexEntry; }
-  else if(k.pd && !f.q && !f.year && !f.focus && !f.status){ pdWrap.style.display=""; pdWrap.innerHTML = '<div class="pdhead"><h2>PD in 5 minutes</h2><span>Short videos for the teacher — watch one before the lesson, not a whole day of in-person PD.</span></div><div class="pdrow">'+k.pd.map((v,i)=>'<div class="pdcard"><div class="pdn">'+(i+1)+'</div><div><b>'+esc(v[0])+'</b><p>'+esc(v[1])+'</p><span>▶ '+esc(v[2])+' · in production</span></div></div>').join("")+'</div>'; }
+  const vexEntry = (!f.q && !f.year && !f.focus && !f.status) ? `<div class="vexstart"><a class="big" href="#${kit}-start"><b>Start here — 3 hours, no experience needed</b><span>${helpFor(kit).entry}</span></a><a class="big" href="#${kit}-before" style="background:var(--teal-d)"><b>30 minutes before class</b><span>The pre-lesson routine: hardware, software, the project page, the run sheet, the reset, Ask.</span></a></div>` : "";
+  if(vexEntry && !(k.pd)){ pdWrap.style.display=""; pdWrap.innerHTML = vexEntry; }
+  else if(k.pd && !f.q && !f.year && !f.focus && !f.status){ pdWrap.style.display=""; pdWrap.innerHTML = vexEntry + '<div class="pdhead"><h2>PD in 5 minutes</h2><span>Short videos for the teacher — watch one before the lesson, not a whole day of in-person PD.</span></div><div class="pdrow">'+k.pd.map((v,i)=>'<div class="pdcard"><div class="pdn">'+(i+1)+'</div><div><b>'+esc(v[0])+'</b><p>'+esc(v[1])+'</p><span>▶ '+esc(v[2])+' · in production</span></div></div>').join("")+'</div>'; }
   else { pdWrap.style.display="none"; pdWrap.innerHTML=""; }
   if(!list.length){ g.innerHTML = '<div class="empty">No projects match those filters.</div>'; return; }
   let unit = null;
@@ -756,7 +757,7 @@ const HW = {
  // VEX IQ
  "Colour Sorter":["brain","motor","optical","touchled"]
 };
-const HW_VEX_UNIT = {"Cube Collector":["brain","motor4","controller"],"Treasure Hunt":["brain","motor4","optical"],"Tug of War":["brain","motor2"],"Team Freeze Tag":["brain","motor2","controller","bumper","touchled"],"Castle Crasher":["brain","motor2","optical","distance"],"Up and Over":["brain","motor4","controller"],"Robot Soccer":["brain","motor4","controller"],"Competition 101 · VIQRC Mix & Match":["brain","motor4","controller","optical","distance"]};
+const HW_VEX_UNIT = {"Cube Collector":["brain","motor4","controller"],"Treasure Hunt":["brain","motor4","optical"],"Tug of War":["brain","motor2"],"Team Freeze Tag":["brain","motor2","controller","bumper","touchled"],"Castle Crasher":["brain","motor2","optical","distance"],"Up and Over":["brain","motor4","controller"],"Robot Soccer":["brain","motor4","controller"],"Competition 101 · VIQRC Level Up":["brain","motor4","controller","optical","distance"]};
 function hwFor(p){ return HW[p.name] || HW_VEX_UNIT[p.unit] || (p.kit==="vexiq"?["brain","motor2"]:["hub","motor"]); }
 function hwHTML(p,big){
   return '<div class="hw'+(big?" big":"")+'" aria-label="Hardware required">'+hwFor(p).map(k=>{const i=HW_ICON[k]; return '<span class="hwi" title="'+esc(i[0])+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i[1]+'</svg>'+(big?'<b>'+esc(i[0])+'</b>':'')+'</span>';}).join("")+'</div>';
@@ -843,11 +844,12 @@ function route(){
   const p = P.find(x=>x.id===id);
   const lib = $("#library"), hero = $("#hero"), det = $("#detail");
   $("#help").classList.remove("on"); $("#help").innerHTML="";
-  if(id==="vex-start"||id==="vex-before"){ kit="vexiq"; syncTabs(); helpView(id==="vex-start"?"start":"before"); return; }
+  const hm = id.match(/^(essential|prime|vexiq|vex)-(start|before)$/);
+  if(hm){ kit = hm[1]==="vex"?"vexiq":hm[1]; syncTabs(); helpView(hm[2]); return; }
   if(p){ kit = p.kit; syncTabs(); renderDetail(p); det.classList.add("on"); lib.style.display="none"; hero.style.display="none"; window.scrollTo(0,0); }
   else { det.classList.remove("on"); det.innerHTML=""; lib.style.display=""; hero.style.display=""; renderList(); }
 }
-function syncTabs(){ document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", String(t.dataset.kit===kit))); }
+function syncTabs(){ document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", String(t.dataset.kit===kit))); if(window.askRefresh) window.askRefresh(); }
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{ kit=t.dataset.kit; syncTabs(); try{localStorage.setItem("la-kit",kit)}catch(e){} if(location.hash){ location.hash=""; } else renderList(); }));
 ["year","focus","status"].forEach(k=>$("#f-"+k).addEventListener("change",e=>{ f[k]=e.target.value; renderList(); }));
 $("#f-q").addEventListener("input",e=>{ f.q=e.target.value; renderList(); });
@@ -855,42 +857,59 @@ try{ const s=localStorage.getItem("la-kit"); if(s&&KITS[s]) kit=s; }catch(e){}
 syncTabs(); stats(); route();
 addEventListener("hashchange",route);
 
+// ---------- Help sets per kit ----------
+function helpFor(k){
+  if(k==="vexiq") return {START:VEXHELP.START,BEFORE:VEXHELP.BEFORE,QA:VEXHELP.QA,kbUrl:x=>VEXHELP.KB+x[1],kbLabel:"VEX KB",vendor:"VEX",title:"VEX IQ help",
+    reset:"Brain off → cables out → cables in until they click → Brain on → reconnect → download again.",
+    extra:i=>`<a href="${i.forumUrl}" target="_blank" rel="noopener">VEX Forum answers →</a>`,
+    foot:`<a href="${VEXHELP.links.forumIQ}" target="_blank" rel="noopener">VEX Forum</a> · <a href="${VEXHELP.links.kbIQ}" target="_blank" rel="noopener">VEX Knowledge Base</a>`,
+    entry:"Six 30-minute modules with checks: unbox → connect → build → code → sensors → run a lesson. Every step links to VEX&#39;s official page."};
+  const H=SPIKEHELP[k]||SPIKEHELP.prime;
+  return {START:H.START,BEFORE:H.BEFORE,QA:H.QA,kbUrl:x=>x[1],kbLabel:"LEGO Education",vendor:"LEGO Education",title:H.name+" help",
+    reset:"Hub off (hold the centre button) → on → reconnect in the app → run again.",
+    extra:i=>i.more?`<a href="${i.more[1]}" target="_blank" rel="noopener">${esc(i.more[0])} →</a>`:"",
+    foot:`<a href="${H.links.lessons}" target="_blank" rel="noopener">LEGO lessons</a> · <a href="${k==="prime"?H.links.primeFaq:H.links.essFaq}" target="_blank" rel="noopener">LEGO ${H.name} FAQs</a>`,
+    entry:"Six 30-minute modules with checks: unbox → connect → build → code → sensors → run a lesson. Every step links to LEGO Education&#39;s official page."};
+}
+
 // ---------- Ask drawer ----------
 (function(){
   const btn=$("#askbtn"), box=$("#ask"), q=$("#askq"), res=$("#askres");
   function score(item,t){ t=t.toLowerCase(); const hay=(item.q+" "+item.a+" "+item.tags).toLowerCase(); return t.split(/\s+/).filter(Boolean).reduce((n,w)=>n+(hay.includes(w)?1:0),0); }
   function render(t){
-    let list = VEXHELP.QA.slice();
+    const H=helpFor(kit); box.querySelector(".ask-h b").textContent="Ask — "+H.title; box.querySelector(".ask-f .vend").innerHTML=H.foot;
+    let list = H.QA.slice();
     if(t.trim()){ list = list.map(i=>[score(i,t),i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]); }
     else list = list.slice(0,8);
-    res.innerHTML = (list.length?list:[]).map(i=>`<div class="qa"><b>${esc(i.q)}</b><p>${esc(i.a)}</p><div class="src"><a href="${i.kbUrl}" target="_blank" rel="noopener">VEX KB: ${esc(i.kb[0])} →</a><a href="${i.forumUrl}" target="_blank" rel="noopener">VEX Forum answers →</a></div></div>`).join("") + (list.length?"":'<div class="qa"><b>No match yet.</b><p>Try other words (connect, motor, colour, python, rubric), or message Little Alphas below — your question becomes the next answer here.</p></div>') + (t.trim()?"":'<div style="font-size:11.5px;color:var(--mute);font-weight:600;padding:4px 2px">'+VEXHELP.QA.length+' answers · every one links to the official VEX page</div>');
+    res.innerHTML = (list.length?list:[]).map(i=>`<div class="qa"><b>${esc(i.q)}</b><p>${esc(i.a)}</p><div class="src"><a href="${H.kbUrl(i.kb)}" target="_blank" rel="noopener">${H.kbLabel}: ${esc(i.kb[0])} →</a>${H.extra(i)}</div></div>`).join("") + (list.length?"":'<div class="qa"><b>No match yet.</b><p>Try other words (connect, motor, colour, python, rubric), or message Little Alphas below — your question becomes the next answer here.</p></div>') + (t.trim()?"":'<div style="font-size:11.5px;color:var(--mute);font-weight:600;padding:4px 2px">'+H.QA.length+' answers · every one links to an official '+H.vendor+' page</div>');
   }
   btn.addEventListener("click",()=>{ const open=box.hidden; box.hidden=!open; btn.setAttribute("aria-expanded",String(open)); if(open){ render(q.value); q.focus(); } });
   $("#askclose").addEventListener("click",()=>{ box.hidden=true; btn.setAttribute("aria-expanded","false"); });
   q.addEventListener("input",()=>render(q.value));
+  window.askRefresh=()=>{ if(!box.hidden) render(q.value); };
 })();
 
 // ---------- VEX IQ: Start here & 30 minutes before class ----------
 function helpView(kind){
-  const h=$("#help"), lib=$("#library"), hero=$("#hero"), det=$("#detail");
+  const h=$("#help"), lib=$("#library"), hero=$("#hero"), det=$("#detail"); const H=helpFor(kit); const back=KITS[kit].name+" projects";
   det.classList.remove("on"); lib.style.display="none"; hero.style.display="none"; h.classList.add("on"); window.scrollTo(0,0);
   if(kind==="start"){
-    const S=VEXHELP.START;
-    h.innerHTML = `<div class="wrap"><div class="crumb"><button id="hback">← VEX IQ projects</button></div>
+    const S=H.START;
+    h.innerHTML = `<div class="wrap"><div class="crumb"><button id="hback">← ${esc(back)}</button></div>
       <div class="phead" style="grid-template-columns:1fr"><div><h1>${esc(S.title)}</h1><div class="lead">${esc(S.intro)}</div></div></div>
       <div class="sec">${S.modules.map(m=>`<div class="mod" id="m${m.n}"><h3><small>MODULE ${m.n} · ${m.min} MIN</small>${esc(m.t)}</h3>
         <ul>${m.you.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="why">Why: ${esc(m.why)}</div>
-        <div class="kb"><strong style="font-size:11px;letter-spacing:1.5px;color:var(--teal-d)">OFFICIAL VEX PAGES</strong><br>${m.kb.map(k=>`<a href="${VEXHELP.KB+k[1]}" target="_blank" rel="noopener">${esc(k[0])} →</a>`).join("")}</div>
+        <div class="kb"><strong style="font-size:11px;letter-spacing:1.5px;color:var(--teal-d)">OFFICIAL ${H.vendor.toUpperCase()} PAGES</strong><br>${m.kb.map(k=>`<a href="${H.kbUrl(k)}" target="_blank" rel="noopener">${esc(k[0])} →</a>`).join("")}</div>
         <div class="panel qz" style="margin-top:12px" data-mod="${m.n}"><div class="qz-top"><div class="stars">☆ ☆ ☆</div><div class="qz-n">Check · 3 questions</div></div><div class="mbody"></div></div></div>`).join("")}</div>
-      <div class="sec"><div class="callout t">Finished all six? Open any VEX IQ project and run the <strong>30 minutes before class</strong> routine. On class days, Little Alphas answers Ask messages within minutes.</div></div></div>`;
+      <div class="sec"><div class="callout t">Finished all six? Open any ${esc(KITS[kit].name)} project and run the <strong>30 minutes before class</strong> routine. On class days, Little Alphas answers Ask messages within minutes.</div></div></div>`;
     h.querySelector("#hback").addEventListener("click",()=>{ location.hash=""; });
     S.modules.forEach(m=>mountModQuiz(h.querySelector(`[data-mod="${m.n}"]`), m.check.map(c=>({q:c[0],why:c[1],a:c[2][0],opts:shuffle(c[2].slice())})), h.querySelector(`#m${m.n} ul`)));
   } else {
-    const B=VEXHELP.BEFORE;
-    h.innerHTML = `<div class="wrap"><div class="crumb"><button id="hback">← VEX IQ projects</button></div>
+    const B=H.BEFORE;
+    h.innerHTML = `<div class="wrap"><div class="crumb"><button id="hback">← ${esc(back)}</button></div>
       <div class="phead" style="grid-template-columns:1fr"><div><h1>${esc(B.title)}</h1><div class="lead">The routine for a teacher who opens the kit 30 minutes before the bell. Print it once; after three lessons you won't need it.</div></div></div>
-      <div class="sec"><div class="panel"><div class="tl">${B.steps.map(st=>`<b>${esc(st[0])}</b><div><strong>${esc(st[1])}.</strong> ${esc(st[2])} ${st.slice(3).filter(Boolean).map(k=>`<a href="${VEXHELP.KB+k[1]}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;margin-left:6px">${esc(k[0])} →</a>`).join("")}</div>`).join("")}</div></div></div>
-      <div class="sec two"><div class="callout">The 30-second reset: Brain off → cables out → cables in until they click → Brain on → reconnect → download again.</div><div class="callout t">Stuck now? Press <strong>? Ask</strong> (bottom right). ${VEXHELP.QA.length} answers, each linked to VEX's official page — or message Little Alphas.</div></div></div>`;
+      <div class="sec"><div class="panel"><div class="tl">${B.steps.map(st=>`<b>${esc(st[0])}</b><div><strong>${esc(st[1])}.</strong> ${esc(st[2])} ${st.slice(3).filter(Boolean).map(k=>`<a href="${H.kbUrl(k)}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;margin-left:6px">${esc(k[0])} →</a>`).join("")}</div>`).join("")}</div></div></div>
+      <div class="sec two"><div class="callout">The 30-second reset: ${esc(H.reset)}</div><div class="callout t">Stuck now? Press <strong>? Ask</strong> (bottom right). ${H.QA.length} answers, each linked to an official ${esc(H.vendor)} page — or message Little Alphas.</div></div></div>`;
     h.querySelector("#hback").addEventListener("click",()=>{ location.hash=""; });
   }
 }

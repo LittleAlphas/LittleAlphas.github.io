@@ -160,7 +160,7 @@ Object.assign(UNITS,{
  "Castle Crasher":vexUnit("7–8","Sensors","Use the Optical and Distance sensors to seek, crash and clear castles autonomously."),
  "Up and Over":vexUnit("7–8","Engineering","Design claws and arms, use motor groups, and choose a driver for the Up and Over game."),
  "Robot Soccer":vexUnit("7–8","Competition","Design manipulators and intakes and assign the drivetrain to the controller for robot soccer."),
- "Competition 101 · VIQRC Mix & Match":vexUnit("7–8","Competition","A full on-ramp to the VEX IQ Robotics Competition: build Huey, drive, strategise, improve, prepare your pit, reflect.")
+ "Competition 101 · VIQRC Level Up":vexUnit("7–8","Competition","A full on-ramp to the VEX IQ Robotics Competition: build Huey, drive, strategise, improve, prepare your pit, reflect.")
 });
 root.UNITS = UNITS; root.LEVELS = L;
 })(typeof window!=="undefined"?window:module.exports);
