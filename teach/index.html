@@ -236,12 +236,13 @@ th{font-size:10.5px;letter-spacing:1.5px;color:var(--mute);border-top:none}
   <div class="ask-f">Not answered? <a href="mailto:robotics@littlealphas.com.au?subject=Teacher%20Hub%20question">Message Little Alphas</a> (robotics@littlealphas.com.au) · <span class="vend"></span></div>
 </aside>
 
-<footer class="foot">Little Alphas Robotics Club · Gold Coast · Prototype v0.1 · Content for projects marked "Indexed" is in production; "Ready to run" projects are complete. LEGO®, SPIKE™ and VEX® are trademarks of their owners; this hub is an independent teacher resource.</footer>
+<footer class="foot"><div style="margin-bottom:8px"><a href="#photos">Photo shot list</a></div>Little Alphas Robotics Club · Gold Coast · Prototype v0.1 · Content for projects marked "Indexed" is in production; "Ready to run" projects are complete. LEGO®, SPIKE™ and VEX® are trademarks of their owners; this hub is an independent teacher resource.</footer>
 
 <script src="units.js"></script>
 <script src="vexiq-help.js"></script>
 <script src="spike-help.js"></script>
 <script src="vex-content.js"></script>
+<script src="photos.js"></script>
 <script>
 // ---------- Australian Curriculum v9.0 — Digital Technologies ----------
 const AC = {
@@ -809,7 +810,8 @@ function mountQuiz(p){
 const THEME={Coding:["#3EB1A6","M8 12l4-4 4 4-4 4z"],Engineering:["#EF6A4E","M6 18L18 6M6 6h5v5M18 18h-5v-5"],Sensors:["#F3B13C","M12 4a8 8 0 0 1 8 8M12 8a4 4 0 0 1 4 4M12 12h.01"],Data:["#223A5E","M5 19V9M10 19V5M15 19v-8M20 19v-4"],Competition:["#8E44AD","M6 4h12v3a6 6 0 0 1-12 0zM9 20h6M12 13v7"]};
 function photoHTML(p,kind){
   const t = THEME[p.focus]||THEME.Coding;
-  if(p.photo){ return '<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+' model" class="ph '+kind+'">'; }
+  const ph = p.photo || (window.PHOTOS||{})[p.id];
+  if(ph){ return '<img src="'+esc(ph)+'" alt="'+esc(p.name)+' model" class="ph '+kind+'">'; }
   return '<div class="ph '+kind+' slot" style="--c:'+t[0]+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+t[1]+'"/></svg><span>'+(kind==="hero"?"Photo of the finished model — see the official page, or add your own":"Model photo")+'</span></div>';
 }
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -819,6 +821,7 @@ function route(){
   const p = P.find(x=>x.id===id);
   const lib = $("#library"), hero = $("#hero"), det = $("#detail");
   $("#help").classList.remove("on"); $("#help").innerHTML="";
+  if(id==="photos"){ photoList(); return; }
   const hm = id.match(/^(essential|prime|vexiq|vex)-(start|before)$/);
   if(hm){ kit = hm[1]==="vex"?"vexiq":hm[1]; syncTabs(); helpView(hm[2]); return; }
   if(p){ kit = p.kit; syncTabs(); renderDetail(p); det.classList.add("on"); lib.style.display="none"; hero.style.display="none"; window.scrollTo(0,0); }
@@ -887,6 +890,20 @@ function helpView(kind){
       <div class="sec two"><div class="callout">The 30-second reset: ${esc(H.reset)}</div><div class="callout t">Stuck now? Press <strong>? Ask</strong> (bottom right). ${H.QA.length} answers, each linked to an official ${esc(H.vendor)} page — or message Little Alphas.</div></div></div>`;
     h.querySelector("#hback").addEventListener("click",()=>{ location.hash=""; });
   }
+}
+function photoList(){
+  const h=$("#help"), lib=$("#library"), hero=$("#hero"), det=$("#detail");
+  det.classList.remove("on"); lib.style.display="none"; hero.style.display="none"; h.classList.add("on"); window.scrollTo(0,0);
+  const have = window.PHOTOS||{}; const byKit = {};
+  P.forEach(p=>{ (byKit[p.kit]=byKit[p.kit]||{}); (byKit[p.kit][p.unit]=byKit[p.kit][p.unit]||[]).push(p); });
+  const done = P.filter(p=>have[p.id]||p.photo).length;
+  const txt = P.map(p=>p.id+".jpg\t"+KITS[p.kit].name+" · "+p.unit+" · "+p.name).join("\n");
+  h.innerHTML = `<div class="wrap"><div class="crumb"><button id="hback">← Back</button></div>
+    <div class="phead" style="grid-template-columns:1fr"><div><h1>Photo shot list</h1><div class="lead">${done} of ${P.length} projects have a photo. Photograph the finished model (landscape, plain background, whole model in frame), save it as the file name below, and it appears on the card and the project page. Little Alphas' own photos only.</div>
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button class="copy" data-copy="${esc(txt)}">Copy the full list</button></div></div></div>
+    ${Object.entries(byKit).map(([k,units])=>`<div class="sec"><h2>${esc(KITS[k].name)}</h2>${Object.entries(units).map(([u,ps])=>`<div class="panel" style="margin-bottom:10px"><h3 style="font-size:12px;letter-spacing:1.5px;color:var(--teal-d);margin:0 0 6px">${esc(u).toUpperCase()}</h3><table style="width:100%;border-collapse:collapse;font-family:Quicksand,sans-serif;font-weight:600;font-size:13px">${ps.map(p=>`<tr style="border-top:1px solid var(--line)"><td style="padding:5px 0;width:40%"><a href="#${p.id}">${esc(p.name)}</a></td><td><code>${p.id}.jpg</code></td><td style="text-align:right">${(have[p.id]||p.photo)?"✓ photo":"—"}</td></tr>`).join("")}</table></div>`).join("")}</div>`).join("")}</div>`;
+  h.querySelector("#hback").addEventListener("click",()=>{ location.hash=""; });
+  h.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent="Copied ✓"; }catch(e){ b.textContent="Copy failed — select the table"; } }));
 }
 function mountModQuiz(panel, qs, backEl){
   let i=0, stars=0; const body=panel.querySelector(".mbody"), st=panel.querySelector(".stars");
